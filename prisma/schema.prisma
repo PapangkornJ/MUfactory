@@ -1,0 +1,140 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// --------------------------------------------------
+// 1. Master Data: ยี่ห้อรถ, รุ่นรถ, หมวดหมู่อะไหล่
+// --------------------------------------------------
+
+model BikeBrand {
+  id        String      @id @default(cuid())
+  name      String      @unique // เช่น Honda, Yamaha, Kawasaki, Suzuki
+  slug      String      @unique
+  sortOrder Int         @default(0)
+  models    BikeModel[]
+
+  @@index([sortOrder])
+}
+
+model BikeModel {
+  id           String           @id @default(cuid())
+  brandId      String
+  brand        BikeBrand        @relation(fields: [brandId], references: [id], onDelete: Cascade)
+  name         String           // เช่น Wave 110i, NMAX 155, PCX 160
+  chassisCode  String?          // รหัสตัวถัง/รหัสเครื่อง เช่น AFS110, B6H
+  yearStart    Int              // ปีเริ่มต้นของโมเดลนี้ เช่น 2011
+  yearEnd      Int              // ปีสิ้นสุด เช่น 2024 (หรือปีปัจจุบัน)
+  fitments     ProductFitment[]
+
+  @@unique([brandId, name])
+  @@index([brandId])
+  @@index([name])
+}
+
+model Category {
+  id       String     @id @default(cuid())
+  name     String     @unique // เช่น ระบบเบรก, โซ่-สเตอร์, เครื่องยนต์, ระบบส่งกำลัง
+  slug     String     @unique
+  parentId String?
+  parent   Category?  @relation("CategoryTree", fields: [parentId], references: [id])
+  children Category[] @relation("CategoryTree")
+  products Product[]
+
+  @@index([parentId])
+}
+
+// --------------------------------------------------
+// 2. Core Inventory: สินค้าและสต็อก (100,000+ SKUs)
+// --------------------------------------------------
+
+model Product {
+  id            String           @id @default(cuid())
+  sku           String           @unique // รหัสสินค้าภายในร้าน (Primary Lookup)
+  oemCode       String?          // รหัสพาร์ทแท้ศูนย์ เช่น 06455-KWB-601
+  name          String           // ชื่ออะไหล่
+  partBrand     String           // ยี่ห้อผู้ผลิตอะไหล่ เช่น แท้ศูนย์, NGK, DID, YSS, SKF
+  spec          String?          // สเปคเพิ่มเติม เช่น 428H-132L, เบอร์ 6301-2RSH
+  thumbnailUrl  String?
+  
+  categoryId    String
+  category      Category         @relation(fields: [categoryId], references: [id])
+
+  price         Decimal          @db.Decimal(10, 2) // ราคาขายปลีก/ส่งหลัก
+  costPrice     Decimal?         @db.Decimal(10, 2) // ราคาทุน (แสดงเฉพาะ Admin)
+  
+  stockQty      Int              @default(0)
+  minStockAlert Int              @default(5) // เกณฑ์แจ้งเตือน "เหลือน้อย" (สีเหลือง)
+  shelfLocation String?          // ตำแหน่งชั้นวางในคลัง เช่น A12-04-B
+  isActive      Boolean          @default(true)
+
+  fitments      ProductFitment[]
+  movements     StockMovement[]
+
+  createdAt     DateTime         @default(now())
+  updatedAt     DateTime         @updatedAt
+
+  // Indexes สำคัญสำหรับ Query ระดับแสนรายการ
+  @@index([sku])
+  @@index([oemCode])
+  @@index([categoryId, isActive])
+  @@index([stockQty])
+  @@index([updatedAt(sort: Desc)])
+}
+
+// ตารางเชื่อม Many-to-Many รองรับ 1 SKU ใช้ร่วมกันได้หลายรุ่นรถและช่วงปีเฉพาะ
+model ProductFitment {
+  id          String    @id @default(cuid())
+  productId   String
+  product     Product   @relation(fields: [productId], references: [id], onDelete: Cascade)
+  
+  bikeModelId String
+  bikeModel   BikeModel @relation(fields: [bikeModelId], references: [id], onDelete: Cascade)
+  
+  yearStart   Int       // ช่วงปีที่ใช้ได้กับรุ่นนี้ (เช่น 2018)
+  yearEnd     Int       // (เช่น 2023)
+  fitmentNote String?   // หมายเหตุเฉพาะรุ่น เช่น "เฉพาะรุ่นล้อแม็ก/ดิสก์หน้า"
+
+  @@unique([productId, bikeModelId, yearStart, yearEnd])
+  @@index([bikeModelId, yearStart, yearEnd]) // Index สำหรับ Cascading Filter
+  @@index([productId])
+}
+
+// --------------------------------------------------
+// 3. Warehouse Audit & Store Configuration
+// --------------------------------------------------
+
+enum MovementType {
+  INLINE_ADJUST
+  CSV_IMPORT
+  ORDER_DEDUCT
+  RESTOCK
+}
+
+model StockMovement {
+  id          String       @id @default(cuid())
+  productId   String
+  product     Product      @relation(fields: [productId], references: [id], onDelete: Cascade)
+  delta       Int          // เช่น +10, -2
+  previousQty Int
+  newQty      Int
+  type        MovementType
+  note        String?
+  actorId     String?      // Admin user ID
+  createdAt   DateTime     @default(now())
+
+  @@index([productId, createdAt(sort: Desc)])
+}
+
+model StoreSetting {
+  id            String   @id @default("default")
+  shopName      String   @default("MOTO-B2B PARTS WAREHOUSE")
+  lineOaId      String   @default("@motoparts_b2b") // ใช้สร้างลิงก์ https://line.me/R/oaMessage/@id/?...
+  lineOaUrl     String?
+  lowStockLimit Int      @default(10)
+  updatedAt     DateTime @updatedAt
+}
