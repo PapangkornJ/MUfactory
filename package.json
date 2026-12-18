@@ -42,5 +42,11 @@
     "prisma": "^8.0.0-rc.45",
     "tailwindcss": "4.3.3",
     "typescript": "^5"
+  },
+  "allowScripts": {
+    "@prisma/engines@7.10.1": true,
+    "prisma@7.10.1": true,
+    "prisma@8.0.0-rc.45": true,
+    "esbuild@0.28.2": true
   }
 }
