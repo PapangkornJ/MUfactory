@@ -187,7 +187,7 @@ export const MOCK_PARTS: CatalogProduct[] = [
     id: "p-011",
     sku: "BRG-SKF-6321",
     oemCode: "SKF-6321-2RSH",
-    name: "ปืน",
+    name: "ปืนgun",
     partBrand: "SKF",
     spec: "ID 12mm / OD 37mm / W 12mm",
     category: "ตลับลูกปืนและซีล",
