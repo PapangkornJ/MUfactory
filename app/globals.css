@@ -1,0 +1,98 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-accent: #facc15;
+  --color-success: #22c55e;
+  --color-on-success: #052e16;
+  --color-warning: #f59e0b;
+  --color-on-warning: #271500;
+
+  --color-dark-primary: #dc2626;
+  --color-dark-on-primary: #ffffff;
+  --color-dark-primary-container: #7f1d1d;
+  --color-dark-on-primary-container: #fee2e2;
+  --color-dark-secondary: #facc15;
+  --color-dark-on-secondary: #1a1400;
+  --color-dark-secondary-container: #735c00;
+  --color-dark-on-secondary-container: #fff7e9;
+  --color-dark-error: #ff6e84;
+  --color-dark-on-error: #490013;
+
+  --color-dark-surface: #0e0e11;
+  --color-dark-surface-dim: #0e0e11;
+  --color-dark-surface-bright: #2c2c30;
+  --color-dark-surface-container-lowest: #000000;
+  --color-dark-surface-container-low: #131316;
+  --color-dark-surface-container: #19191d;
+  --color-dark-surface-container-high: #1f1f23;
+  --color-dark-surface-container-highest: #25252a;
+  --color-dark-on-surface: #fbf8fc;
+  --color-dark-on-surface-variant: #acaaae;
+  --color-dark-outline: #767578;
+  --color-dark-outline-variant: #2e2e34;
+
+  --font-display: var(--font-chakra-petch), "Chakra Petch", sans-serif;
+  --font-headline: var(--font-chakra-petch), "Chakra Petch", sans-serif;
+  --font-body: var(--font-noto-sans-thai), "Noto Sans Thai", sans-serif;
+  --font-mono: var(--font-jetbrains-mono), "JetBrains Mono", monospace;
+}
+
+@layer base {
+  html {
+    background-color: #0e0e11;
+    color: #fbf8fc;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: var(--font-noto-sans-thai), "Noto Sans Thai", sans-serif;
+    background-color: #0e0e11;
+    color: #fbf8fc;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-chakra-petch), "Chakra Petch", sans-serif;
+    text-wrap: balance;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes mufac-ticker {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-mufac-ticker {
+  display: flex;
+  width: max-content;
+  animation: mufac-ticker 32s linear infinite;
+}
+
+.animate-mufac-ticker:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-mufac-ticker {
+    animation: none;
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #111111 !important;
+  }
+}

@@ -1,0 +1,1408 @@
+<!DOCTYPE html><html lang="th" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>วิเคราะห์ข้อมูลและยอดขาย — MU-FAC Admin</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="24a34970c30fe39b===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#FACC15',
+        'success': '#22C55E',
+        'on-success': '#052E16',
+        'warning': '#F59E0B',
+        'on-warning': '#271500',
+        'light-primary': '#AE2622',
+        'light-on-primary': '#FFEFED',
+        'light-primary-container': '#FF766A',
+        'light-on-primary-container': '#4F0003',
+        'light-secondary': '#6F5900',
+        'light-on-secondary': '#FFF2D3',
+        'light-secondary-container': '#FED01B',
+        'light-on-secondary-container': '#594700',
+        'light-error': '#B41340',
+        'light-on-error': '#FFEFEF',
+        'light-surface': '#F9F5FA',
+        'light-surface-container-low': '#F3F0F4',
+        'light-surface-container': '#EAE7EC',
+        'light-surface-container-high': '#E4E1E7',
+        'light-on-surface': '#2F2E31',
+        'light-on-surface-variant': '#5C5B5E',
+        'light-outline': '#77767A',
+        'light-outline-variant': '#AEACB0',
+        'dark-primary': '#DC2626',
+        'dark-on-primary': '#FFFFFF',
+        'dark-primary-container': '#7F1D1D',
+        'dark-on-primary-container': '#FEE2E2',
+        'dark-secondary': '#FACC15',
+        'dark-on-secondary': '#1A1400',
+        'dark-secondary-container': '#735C00',
+        'dark-on-secondary-container': '#FFF7E9',
+        'dark-error': '#FF6E84',
+        'dark-on-error': '#490013',
+        'dark-surface': '#0E0E11',
+        'dark-surface-dim': '#0E0E11',
+        'dark-surface-bright': '#2C2C30',
+        'dark-surface-container-lowest': '#000000',
+        'dark-surface-container-low': '#131316',
+        'dark-surface-container': '#19191D',
+        'dark-surface-container-high': '#1F1F23',
+        'dark-surface-container-highest': '#25252A',
+        'dark-on-surface': '#FBF8FC',
+        'dark-on-surface-variant': '#ACAAAE',
+        'dark-outline': '#767578',
+        'dark-outline-variant': '#2E2E34',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '56px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Chakra Petch"', 'sans-serif'],
+        'headline': ['"Chakra Petch"', 'sans-serif'],
+        'title': ['"Chakra Petch"', 'sans-serif'],
+        'body': ['"Noto Sans Thai"', 'sans-serif'],
+        'label': ['"Chakra Petch"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-dark-surface text-dark-on-surface font-body antialiased selection:bg-dark-primary selection:text-dark-on-primary pb-24">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Top Utility Bar -->
+    <div class="bg-dark-surface-container-lowest border-b border-dark-outline-variant py-1.5 px-gutter-md md:px-page-margin">
+      <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5 whitespace-nowrap">
+          <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-dark-surface-container border border-dark-outline-variant/80">
+            <span class="inline-block w-1.5 h-1.5 rounded-full bg-dark-secondary" aria-hidden="true"></span>
+            <span class="text-label-sm text-dark-on-surface tracking-wide" data-design-text-token="label-sm">MU-FAC BACK-OFFICE • ระบบจัดการหลังบ้าน</span>
+          </div>
+          <span class="hidden lg:block h-3.5 w-px bg-dark-outline-variant" aria-hidden="true"></span>
+          <a href="../storefront/Storefront.html" class="hidden lg:inline-flex items-center gap-1.5 text-label-sm text-dark-on-surface-variant hover:text-dark-secondary transition-colors">
+            <span class="material-symbols-outlined text-[14px] text-dark-secondary" aria-hidden="true">storefront</span>
+            <span data-design-text-token="label-sm">กลับหน้าร้านค้า</span>
+          </a>
+        </div>
+        <div class="flex items-center gap-2.5 text-label-sm text-dark-on-surface-variant whitespace-nowrap">
+          <span class="hidden md:inline text-label-sm text-dark-on-surface-variant" data-design-text-token="label-sm">Facebook: Mufactory35</span>
+          <span class="hidden md:block h-3.5 w-px bg-dark-outline-variant" aria-hidden="true"></span>
+          <span class="hidden md:inline text-label-sm text-dark-on-surface-variant" data-design-text-token="label-sm">LINE OA: @mufactory35</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Admin Header Shell -->
+    <header class="sticky top-0 z-40 bg-dark-surface border-b border-dark-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin py-gutter-sm flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm shrink-0">
+          <button type="button" id="admin-mobile-menu-open-btn" aria-label="เปิดเมนูระบบหลังบ้าน" class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded bg-dark-surface-container border border-dark-outline-variant text-dark-on-surface hover:bg-dark-surface-container-high">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">menu</span>
+          </button>
+          <a href="../storefront/Storefront.html" class="flex items-center gap-gutter-sm shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent rounded-sm">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrC_CWdzsoMuIiDfSKTp5HUzysng7bR1sV2qbOYsZn89qrTpHFvGuq5HY4p0jTJobk8VJbSbXyeIVu6LUDoV8uO5Ps14D-NB7yQsxXVLkJWjynWuJuWCJkQaGPWoBbqOFJDuNbvBelNRXCqNq9tQflOOHqOpcirApNMceRxaPE34na3UnX5C7zIig5FjiTFlbyqzK5v7p6Z4_nDlANqkfc2LS30izXkucQhvyy76BpMNQ6sbjfzB5_c9f3I" alt="MU-FAC Logo" class="h-10 w-auto object-contain rounded-sm border border-dark-outline-variant bg-dark-surface-container-lowest" data-stitch-original-src="9564ca63d8ec3d0c===../../uploads/475743687_1162083269258610_3962303508241-67220d.jpg">
+            <div class="hidden sm:flex flex-col">
+              <span class="font-headline text-title-md text-dark-on-surface tracking-wide leading-none" data-design-text-token="title-md">MU-FAC ADMIN</span>
+              <span class="text-label-sm text-dark-secondary leading-none mt-gutter-xs" data-design-text-token="label-sm">SALES &amp; ANALYTICS</span>
+            </div>
+          </a>
+        </div>
+
+        <nav aria-label="เมนูระบบหลังบ้าน" class="hidden md:flex items-center gap-gutter-lg">
+          <a href="../admin-inventory/AdminInventory.html" class="font-label text-label-lg text-dark-on-surface-variant hover:text-dark-on-surface transition-colors duration-state-change pb-gutter-xs" data-design-text-token="label-lg">จัดการสต็อกสินค้า</a>
+          <a href="AdminAnalytics.html" class="font-label text-label-lg text-dark-on-surface border-b-2 border-dark-primary pb-gutter-xs" data-design-text-token="label-lg">วิเคราะห์ยอดขาย</a>
+          <a href="../admin-billing/AdminBilling.html" class="font-label text-label-lg text-dark-on-surface-variant hover:text-dark-on-surface transition-colors duration-state-change pb-gutter-xs" data-design-text-token="label-lg">ออกบิล / ใบเสร็จ</a>
+          <a href="../admin-customer-bills/AdminCustomerBills.html" class="font-label text-label-lg text-dark-on-surface-variant hover:text-dark-on-surface transition-colors duration-state-change pb-gutter-xs" data-design-text-token="label-lg">ประวัติบิลลูกค้า</a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm shrink-0">
+          <a href="../storefront/Storefront.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-dark-surface-container-high border border-dark-secondary text-dark-secondary font-label text-label-lg hover:bg-dark-surface-container-highest transition-colors duration-state-change whitespace-nowrap shrink-0">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">storefront</span>
+            <span data-design-text-token="label-lg">ดูหน้าร้าน</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-gutter-md md:px-page-margin py-gutter-xl flex flex-col gap-gutter-xl">
+
+      <!-- Page Header & Period Switcher -->
+      <section class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm bg-dark-surface-container-high border border-dark-outline-variant text-dark-secondary font-label text-label-sm" data-design-text-token="label-sm">
+              <span class="material-symbols-outlined text-[14px]" aria-hidden="true">monitoring</span>
+              SALES INTELLIGENCE
+            </span>
+            <span class="text-label-sm text-dark-on-surface-variant" data-design-text-token="label-sm">อัปเดตล่าสุด: วันนี้ 19:45 น.</span>
+          </div>
+          <h1 class="font-display text-headline-lg-mobile md:text-headline-lg text-dark-on-surface tracking-tight" data-design-text-token="headline-lg">วิเคราะห์ข้อมูลสินค้าและยอดขาย</h1>
+          
+        </div>
+
+        <!-- Period Controls -->
+        <div class="flex flex-wrap items-center gap-gutter-sm">
+          <div class="inline-flex p-1 rounded bg-dark-surface-container border border-dark-outline-variant" role="tablist" aria-label="ช่วงเวลาวิเคราะห์">
+            <button type="button" id="btn-period-monthly" role="tab" aria-selected="true" class="px-gutter-md py-gutter-xs rounded-sm font-label text-label-lg bg-dark-primary text-dark-on-primary transition-colors duration-state-change whitespace-nowrap" data-design-text-token="label-lg">รายเดือน (2569)</button>
+            <button type="button" id="btn-period-yearly" role="tab" aria-selected="false" class="px-gutter-md py-gutter-xs rounded-sm font-label text-label-lg text-dark-on-surface-variant hover:text-dark-on-surface transition-colors duration-state-change whitespace-nowrap" data-design-text-token="label-lg">รายปี (2565–2569)</button>
+          </div>
+
+          
+        </div>
+      </section>
+
+      <!-- KPI Summary Cards -->
+      <section aria-label="ตัวชี้วัดยอดขายหลัก" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md">
+        <div class="p-gutter-lg rounded bg-dark-surface-container border border-dark-outline-variant flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between">
+            <span class="text-label-md text-dark-on-surface-variant" data-design-text-token="label-md">รายได้รวมทั้งหมด</span>
+            <span class="material-symbols-outlined text-[20px] text-dark-secondary" aria-hidden="true">payments</span>
+          </div>
+          <div class="flex items-baseline justify-between gap-gutter-sm">
+            <span id="kpi-revenue" class="font-headline text-headline-md text-dark-on-surface tabular-nums" data-design-text-token="headline-md">฿2,486,500</span>
+            <span id="kpi-revenue-growth" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-sm bg-success/15 text-success font-label text-label-sm tabular-nums" data-design-text-token="label-sm">+14.8%</span>
+          </div>
+          <span id="kpi-revenue-sub" class="text-label-sm text-dark-on-surface-variant" data-design-text-token="label-sm">เทียบกับช่วงปีก่อนหน้า (฿2,165,900)</span>
+        </div>
+
+        <div class="p-gutter-lg rounded bg-dark-surface-container border border-dark-outline-variant flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between">
+            <span class="text-label-md text-dark-on-surface-variant" data-design-text-token="label-md">จำนวนสินค้าที่ขายได้</span>
+            <span class="material-symbols-outlined text-[20px] text-dark-primary" aria-hidden="true">shopping_bag</span>
+          </div>
+          <div class="flex items-baseline justify-between gap-gutter-sm">
+            <span id="kpi-units" class="font-headline text-headline-md text-dark-on-surface tabular-nums" data-design-text-token="headline-md">1,284 ชิ้น</span>
+            <span id="kpi-units-growth" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-sm bg-success/15 text-success font-label text-label-sm tabular-nums" data-design-text-token="label-sm">+9.4%</span>
+          </div>
+          <span id="kpi-units-sub" class="text-label-sm text-dark-on-surface-variant" data-design-text-token="label-sm">เฉลี่ย 107 ชิ้น / เดือน</span>
+        </div>
+
+        <div class="p-gutter-lg rounded bg-dark-surface-container border border-dark-outline-variant flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between">
+            <span class="text-label-md text-dark-on-surface-variant" data-design-text-token="label-md">สินค้าขายดีที่สุด</span>
+            <span class="material-symbols-outlined text-[20px] text-dark-secondary" aria-hidden="true">workspace_premium</span>
+          </div>
+          <div class="flex items-baseline justify-between gap-gutter-sm">
+            <span id="kpi-top-sku" class="font-headline text-title-lg text-dark-secondary truncate" data-design-text-token="title-lg">ปั๊ม HP CNC 5 แกน</span>
+          </div>
+          <span id="kpi-top-sub" class="text-label-sm text-dark-on-surface-variant tabular-nums" data-design-text-token="label-sm">ขายแล้ว 436 ชิ้น (34.0% ของยอดขาย)</span>
+        </div>
+
+        <div class="p-gutter-lg rounded bg-dark-surface-container border border-dark-outline-variant flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between">
+            <span class="text-label-md text-dark-on-surface-variant" data-design-text-token="label-md">บิลขาย / ออเดอร์ทั้งหมด</span>
+            <span class="material-symbols-outlined text-[20px] text-success" aria-hidden="true">receipt</span>
+          </div>
+          <div class="flex items-baseline justify-between gap-gutter-sm">
+            <span id="kpi-orders" class="font-headline text-headline-md text-dark-on-surface tabular-nums" data-design-text-token="headline-md">342 บิล</span>
+            <span id="kpi-orders-growth" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-sm bg-dark-secondary/15 text-dark-secondary font-label text-label-sm tabular-nums" data-design-text-token="label-sm">฿7,270 / บิล</span>
+          </div>
+          <span id="kpi-orders-sub" class="text-label-sm text-dark-on-surface-variant" data-design-text-token="label-sm">รวมขายส่งในประเทศ &amp; ต่างประเทศ</span>
+        </div>
+      </section>
+
+      <!-- Charts Grid: Revenue Bar Chart + Product Share Donut Chart -->
+      <section aria-label="กราฟรายได้และสัดส่วนสินค้า" class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg">
+
+        <!-- Left (7 cols): Revenue Chart -->
+        <div class="lg:col-span-7 p-gutter-lg rounded bg-dark-surface-container border border-dark-outline-variant flex flex-col gap-gutter-md">
+          <div class="flex flex-wrap items-start justify-between gap-gutter-sm">
+            <div class="flex flex-col gap-gutter-xs">
+              <h2 id="revenue-chart-title" class="font-headline text-title-lg text-dark-on-surface" data-design-text-token="title-lg">กราฟรายได้ต่อเดือน (ปี 2569)</h2>
+              <p id="revenue-chart-subtitle" class="text-body-md text-dark-on-surface-variant" data-design-text-token="body-md">เปรียบเทียบยอดขายรวมรายเดือน (บาท) — ชี้หรือกดแท่งกราฟเพื่อดูรายละเอียด</p>
+            </div>
+            <div class="flex items-center gap-gutter-md text-label-sm">
+              <span class="inline-flex items-center gap-gutter-xs text-dark-on-surface-variant" data-design-text-token="label-sm">
+                <span class="w-3 h-3 rounded-sm bg-dark-primary inline-block" aria-hidden="true"></span>
+                รายได้รวม (บาท)
+              </span>
+              <span class="inline-flex items-center gap-gutter-xs text-dark-on-surface-variant" data-design-text-token="label-sm">
+                <span class="w-3 h-3 rounded-full bg-dark-secondary inline-block" aria-hidden="true"></span>
+                จุดสูงสุด
+              </span>
+            </div>
+          </div>
+
+          <!-- Active Point Readout Banner -->
+          <div class="px-gutter-md py-gutter-sm rounded bg-dark-surface-container-low border border-dark-outline-variant flex flex-wrap items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[18px] text-dark-secondary" aria-hidden="true">bar_chart</span>
+              <span id="chart-hover-label" class="font-label text-label-lg text-dark-on-surface" data-design-text-token="label-lg">ธ.ค. 2569 (ยอดสูงสุด)</span>
+            </div>
+            <div class="flex items-center gap-gutter-lg tabular-nums">
+              <span class="text-body-md text-dark-on-surface-variant" data-design-text-token="body-md">
+                รายได้: <strong id="chart-hover-rev" class="font-headline text-title-md text-dark-secondary">฿285,400</strong>
+              </span>
+              <span class="text-body-md text-dark-on-surface-variant" data-design-text-token="body-md">
+                ขายได้: <strong id="chart-hover-qty" class="font-headline text-title-md text-dark-on-surface">148 ชิ้น</strong>
+              </span>
+            </div>
+          </div>
+
+          <!-- SVG Bar Chart Container -->
+          <div class="w-full overflow-x-auto">
+            <div class="min-w-[540px]">
+              <svg id="revenue-svg" viewBox="0 0 680 260" class="w-full h-auto block" role="img" aria-label="กราฟแท่งแสดงรายได้ตามช่วงเวลา"><line x1="58" y1="226" x2="664" y2="226" stroke="#2E2E34" stroke-dasharray="3 3" stroke-width="1"></line><text x="50" y="230" text-anchor="end" fill="#ACAAAE" font-size="11" font-family="JetBrains Mono, monospace">0</text><line x1="58" y1="174.5" x2="664" y2="174.5" stroke="#2E2E34" stroke-dasharray="3 3" stroke-width="1"></line><text x="50" y="178.5" text-anchor="end" fill="#ACAAAE" font-size="11" font-family="JetBrains Mono, monospace">71k</text><line x1="58" y1="123" x2="664" y2="123" stroke="#2E2E34" stroke-dasharray="3 3" stroke-width="1"></line><text x="50" y="127" text-anchor="end" fill="#ACAAAE" font-size="11" font-family="JetBrains Mono, monospace">143k</text><line x1="58" y1="71.5" x2="664" y2="71.5" stroke="#2E2E34" stroke-dasharray="3 3" stroke-width="1"></line><text x="50" y="75.5" text-anchor="end" fill="#ACAAAE" font-size="11" font-family="JetBrains Mono, monospace">214k</text><line x1="58" y1="20" x2="664" y2="20" stroke="#2E2E34" stroke-dasharray="3 3" stroke-width="1"></line><text x="50" y="24" text-anchor="end" fill="#ACAAAE" font-size="11" font-family="JetBrains Mono, monospace">285k</text>
+            <g class="cursor-pointer" data-bar-idx="0" tabindex="0" role="button" aria-label="ม.ค. 2569 รายได้ ฿168,000">
+              <rect x="68.605" y="104.73861247372109" width="29.29" height="121.26138752627891" rx="4" fill="#DC2626" fill-opacity="0.88"></rect>
+              
+              <text x="83.25" y="250" text-anchor="middle" fill="#ACAAAE" font-size="11" font-family="Noto Sans Thai, sans-serif" font-weight="400">ม.ค.</text>
+            </g>
+          
+            <g class="cursor-pointer" data-bar-idx="1" tabindex="0" role="button" aria-label="ก.พ. 2569 รายได้ ฿182,500">
+              <rect x="119.105" y="94.27259985984583" width="29.29" height="131.72740014015417" rx="4" fill="#DC2626" fill-opacity="0.88"></rect>
+              
+              <text x="133.75" y="250" text-anchor="middle" fill="#ACAAAE" font-size="11" font-family="Noto Sans Thai, sans-serif" font-weight="400">ก.พ.</text>
+            </g>
+          
+            <g class="cursor-pointer" data-bar-idx="2" tabindex="0" role="button" aria-label="มี.ค. 2569 รายได้ ฿195,000">
+              <rect x="169.605" y="85.25017519271199" width="29.29" height="140.749824807288" rx="4" fill="#DC2626" fill-opacity="0.88"></rect>
+              
+              <text x="184.25" y="250" text-anchor="middle" fill="#ACAAAE" font-size="11" font-family="Noto Sans Thai, sans-serif" font-weight="400">มี.ค.</text>
+            </g>
+          
+            <g class="cursor-pointer" data-bar-idx="3" tabindex="0" role="button" aria-label="เม.ย. 2569 รายได้ ฿174,200">
+              <rect x="220.105" y="100.26348983882271" width="29.29" height="125.73651016117729" rx="4" fill="#DC2626" fill-opacity="0.88"></rect>
+              
+              <text x="234.75" y="250" text-anchor="middle" fill="#ACAAAE" font-size="11" font-family="Noto Sans Thai, sans-serif" font-weight="400">เม.ย.</text>
+            </g>
+          
+            <g class="cursor-pointer" data-bar-idx="4" tabindex="0" role="button" aria-label="พ.ค. 2569 รายได้ ฿210,400">
+              <rect x="270.605" y="74.13454800280306" width="29.29" height="151.86545199719694" rx="4" fill="#DC2626" fill-opacity="0.88"></rect>
+              
+              <text x="285.25" y="250" text-anchor="middle" fill="#ACAAAE" font-size="11" font-family="Noto Sans Thai, sans-serif" font-weight="400">พ.ค.</text>
+            </g>
+          
+            <g class="cursor-pointer" data-bar-idx="5" tabindex="0" role="button" aria-label="มิ.ย. 2569 รายได้ ฿198,600">
+              <rect x="321.105" y="82.65171688857743" width="29.29" height="143.34828311142257" rx="4" fill="#DC2626" fill-opacity="0.88"></rect>
+              
+              <text x="335.75" y="250" text-anchor="middle" fill="#ACAAAE" font-size="11" font-family="Noto Sans Thai, sans-serif" font-weight="400">มิ.ย.</text>
+            </g>
+          
+            <g class="cursor-pointer" data-bar-idx="6" tabindex="0" role="button" aria-label="ก.ค. 2569 รายได้ ฿204,800">
+              <rect x="371.605" y="78.17659425367904" width="29.29" height="147.82340574632096" rx="4" fill="#DC2626" fill-opacity="0.88"></rect>
+              
+              <text x="386.25" y="250" text-anchor="middle" fill="#ACAAAE" font-size="11" font-family="Noto Sans Thai, sans-serif" font-weight="400">ก.ค.</text>
+            </g>
+          
+            <g class="cursor-pointer" data-bar-idx="7" tabindex="0" role="button" aria-label="ส.ค. 2569 รายได้ ฿218,900">
+              <rect x="422.105" y="67.99929922915206" width="29.29" height="158.00070077084794" rx="4" fill="#DC2626" fill-opacity="0.88"></rect>
+              
+              <text x="436.75" y="250" text-anchor="middle" fill="#ACAAAE" font-size="11" font-family="Noto Sans Thai, sans-serif" font-weight="400">ส.ค.</text>
+            </g>
+          
+            <g class="cursor-pointer" data-bar-idx="8" tabindex="0" role="button" aria-label="ก.ย. 2569 รายได้ ฿192,300">
+              <rect x="472.605" y="87.1990189208129" width="29.29" height="138.8009810791871" rx="4" fill="#DC2626" fill-opacity="0.88"></rect>
+              
+              <text x="487.25" y="250" text-anchor="middle" fill="#ACAAAE" font-size="11" font-family="Noto Sans Thai, sans-serif" font-weight="400">ก.ย.</text>
+            </g>
+          
+            <g class="cursor-pointer" data-bar-idx="9" tabindex="0" role="button" aria-label="ต.ค. 2569 รายได้ ฿226,400">
+              <rect x="523.105" y="62.58584442887175" width="29.29" height="163.41415557112825" rx="4" fill="#DC2626" fill-opacity="0.88"></rect>
+              
+              <text x="537.75" y="250" text-anchor="middle" fill="#ACAAAE" font-size="11" font-family="Noto Sans Thai, sans-serif" font-weight="400">ต.ค.</text>
+            </g>
+          
+            <g class="cursor-pointer" data-bar-idx="10" tabindex="0" role="button" aria-label="พ.ย. 2569 รายได้ ฿230,000">
+              <rect x="573.605" y="59.98738612473721" width="29.29" height="166.0126138752628" rx="4" fill="#DC2626" fill-opacity="0.88"></rect>
+              
+              <text x="588.25" y="250" text-anchor="middle" fill="#ACAAAE" font-size="11" font-family="Noto Sans Thai, sans-serif" font-weight="400">พ.ย.</text>
+            </g>
+          
+            <g class="cursor-pointer" data-bar-idx="11" tabindex="0" role="button" aria-label="ธ.ค. 2569 (ยอดสูงสุด) รายได้ ฿285,400">
+              <rect x="624.105" y="20" width="29.29" height="206" rx="4" fill="#FACC15" fill-opacity="1"></rect>
+              <circle cx="638.75" cy="12" r="4" fill="#FACC15"></circle>
+              <text x="638.75" y="250" text-anchor="middle" fill="#FACC15" font-size="11" font-family="Noto Sans Thai, sans-serif" font-weight="600">ธ.ค.</text>
+            </g>
+          </svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right (5 cols): Donut Chart (Best vs Least Selling) -->
+        <div class="lg:col-span-5 p-gutter-lg rounded bg-dark-surface-container border border-dark-outline-variant flex flex-col gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 class="font-headline text-title-lg text-dark-on-surface" data-design-text-token="title-lg">สัดส่วนสินค้าที่ขายเยอะ – น้อย</h2>
+            <p class="text-body-md text-dark-on-surface-variant text-balance" data-design-text-token="body-md">กราฟวงกลมแสดงจำนวนชิ้นที่ขายได้แยกตามรายการสินค้า</p>
+          </div>
+
+          <div class="flex flex-col sm:flex-row lg:flex-col items-center gap-gutter-lg my-auto min-w-0">
+            <!-- SVG Donut -->
+            <div class="relative w-44 h-44 shrink-0 flex items-center justify-center">
+              <svg id="donut-svg" viewBox="0 0 200 200" class="w-full h-full -rotate-90" role="img" aria-label="กราฟวงกลมสัดส่วนยอดขายสินค้า">
+            <circle cx="100" cy="100" r="72" fill="transparent" stroke="#DC2626" stroke-width="26" stroke-dasharray="153.6150725568392 298.774269560091" stroke-dashoffset="0" class="cursor-pointer transition-all duration-150" data-slice-idx="0"></circle>
+          
+            <circle cx="100" cy="100" r="72" fill="transparent" stroke="#FACC15" stroke-width="26" stroke-dasharray="108.51706960437267 343.8722725125575" stroke-dashoffset="-153.6150725568392" class="cursor-pointer transition-all duration-150" data-slice-idx="1"></circle>
+          
+            <circle cx="100" cy="100" r="72" fill="transparent" stroke="#22C55E" stroke-width="26" stroke-dasharray="81.38780220327949 371.00153991365073" stroke-dashoffset="-262.13214216121185" class="cursor-pointer transition-all duration-150" data-slice-idx="2"></circle>
+          
+            <circle cx="100" cy="100" r="72" fill="transparent" stroke="#38BDF8" stroke-width="26" stroke-dasharray="54.25853480218633 398.1308073147439" stroke-dashoffset="-343.5199443644913" class="cursor-pointer transition-all duration-150" data-slice-idx="3"></circle>
+          
+            <circle cx="100" cy="100" r="72" fill="transparent" stroke="#F59E0B" stroke-width="26" stroke-dasharray="36.28979925081293 416.0995428661173" stroke-dashoffset="-397.77847916667764" class="cursor-pointer transition-all duration-150" data-slice-idx="4"></circle>
+          
+            <circle cx="100" cy="100" r="72" fill="transparent" stroke="#A855F7" stroke-width="26" stroke-dasharray="18.32106369943954 434.06827841749066" stroke-dashoffset="-434.06827841749055" class="cursor-pointer transition-all duration-150" data-slice-idx="5"></circle>
+          </svg>
+              <div class="absolute inset-0 flex flex-col items-center justify-center text-center pointer-events-none px-4">
+                <span id="donut-center-label" class="text-label-sm text-dark-on-surface-variant" data-design-text-token="label-sm">รวมทั้งหมด</span>
+                <span id="donut-center-value" class="font-headline text-headline-md text-dark-on-surface tabular-nums leading-tight" data-design-text-token="headline-md">1,284</span>
+                <span id="donut-center-unit" class="text-label-sm text-dark-secondary" data-design-text-token="label-sm">ชิ้น</span>
+              </div>
+            </div>
+
+            <!-- Legend List -->
+            <ul id="donut-legend" class="w-full min-w-0 flex-1 flex flex-col gap-gutter-xs" aria-label="คำอธิบายกราฟวงกลม">
+            <li data-slice-idx="0" class="flex items-center justify-between gap-gutter-sm px-gutter-sm py-1.5 rounded-sm cursor-pointer transition-colors hover:bg-dark-surface-container-low">
+              <div class="flex items-center gap-gutter-sm min-w-0">
+                <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background-color: #DC2626" aria-hidden="true"></span>
+                <span class="text-body-md text-dark-on-surface truncate" data-design-text-token="body-md">ปั๊ม HP MU-FAC CNC 5 แกน</span>
+              </div>
+              <div class="flex items-center gap-gutter-sm shrink-0 tabular-nums">
+                <span class="font-mono text-label-sm text-dark-on-surface-variant" data-design-text-token="label-sm">436</span>
+                <span class="font-label text-label-sm text-dark-secondary w-11 text-right" data-design-text-token="label-sm">34.0%</span>
+              </div>
+            </li>
+          
+            <li data-slice-idx="1" class="flex items-center justify-between gap-gutter-sm px-gutter-sm py-1.5 rounded-sm cursor-pointer transition-colors hover:bg-dark-surface-container-low">
+              <div class="flex items-center gap-gutter-sm min-w-0">
+                <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background-color: #FACC15" aria-hidden="true"></span>
+                <span class="text-body-md text-dark-on-surface truncate" data-design-text-token="body-md">จานเบรกแต่ง CNC 220 มม.</span>
+              </div>
+              <div class="flex items-center gap-gutter-sm shrink-0 tabular-nums">
+                <span class="font-mono text-label-sm text-dark-on-surface-variant" data-design-text-token="label-sm">308</span>
+                <span class="font-label text-label-sm text-dark-secondary w-11 text-right" data-design-text-token="label-sm">24.0%</span>
+              </div>
+            </li>
+          
+            <li data-slice-idx="2" class="flex items-center justify-between gap-gutter-sm px-gutter-sm py-1.5 rounded-sm cursor-pointer transition-colors hover:bg-dark-surface-container-low">
+              <div class="flex items-center gap-gutter-sm min-w-0">
+                <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background-color: #22C55E" aria-hidden="true"></span>
+                <span class="text-body-md text-dark-on-surface truncate" data-design-text-token="body-md">ฝาปิดปั๊มเดิม 2-Tone CNC</span>
+              </div>
+              <div class="flex items-center gap-gutter-sm shrink-0 tabular-nums">
+                <span class="font-mono text-label-sm text-dark-on-surface-variant" data-design-text-token="label-sm">231</span>
+                <span class="font-label text-label-sm text-dark-secondary w-11 text-right" data-design-text-token="label-sm">18.0%</span>
+              </div>
+            </li>
+          
+            <li data-slice-idx="3" class="flex items-center justify-between gap-gutter-sm px-gutter-sm py-1.5 rounded-sm cursor-pointer transition-colors hover:bg-dark-surface-container-low">
+              <div class="flex items-center gap-gutter-sm min-w-0">
+                <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background-color: #38BDF8" aria-hidden="true"></span>
+                <span class="text-body-md text-dark-on-surface truncate" data-design-text-token="body-md">ปั๊มค้างคาว Series 7</span>
+              </div>
+              <div class="flex items-center gap-gutter-sm shrink-0 tabular-nums">
+                <span class="font-mono text-label-sm text-dark-on-surface-variant" data-design-text-token="label-sm">154</span>
+                <span class="font-label text-label-sm text-dark-secondary w-11 text-right" data-design-text-token="label-sm">12.0%</span>
+              </div>
+            </li>
+          
+            <li data-slice-idx="4" class="flex items-center justify-between gap-gutter-sm px-gutter-sm py-1.5 rounded-sm cursor-pointer transition-colors hover:bg-dark-surface-container-low">
+              <div class="flex items-center gap-gutter-sm min-w-0">
+                <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background-color: #F59E0B" aria-hidden="true"></span>
+                <span class="text-body-md text-dark-on-surface truncate" data-design-text-token="body-md">ชุดบูทไมล์ + บูทล้อ CNC</span>
+              </div>
+              <div class="flex items-center gap-gutter-sm shrink-0 tabular-nums">
+                <span class="font-mono text-label-sm text-dark-on-surface-variant" data-design-text-token="label-sm">103</span>
+                <span class="font-label text-label-sm text-dark-secondary w-11 text-right" data-design-text-token="label-sm">8.0%</span>
+              </div>
+            </li>
+          
+            <li data-slice-idx="5" class="flex items-center justify-between gap-gutter-sm px-gutter-sm py-1.5 rounded-sm cursor-pointer transition-colors hover:bg-dark-surface-container-low">
+              <div class="flex items-center gap-gutter-sm min-w-0">
+                <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background-color: #A855F7" aria-hidden="true"></span>
+                <span class="text-body-md text-dark-on-surface truncate" data-design-text-token="body-md">ปั๊ม JOG 2POT Racing</span>
+              </div>
+              <div class="flex items-center gap-gutter-sm shrink-0 tabular-nums">
+                <span class="font-mono text-label-sm text-dark-on-surface-variant" data-design-text-token="label-sm">52</span>
+                <span class="font-label text-label-sm text-dark-secondary w-11 text-right" data-design-text-token="label-sm">4.0%</span>
+              </div>
+            </li>
+          </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Bottom Section: Sold Products Table -->
+      <section aria-label="ตารางสินค้าที่ถูกขาย" class="rounded bg-dark-surface-container border border-dark-outline-variant overflow-hidden">
+        <div class="p-gutter-lg border-b border-dark-outline-variant flex flex-col lg:flex-row lg:items-center justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center gap-gutter-sm">
+              <h2 class="font-headline text-title-lg text-dark-on-surface" data-design-text-token="title-lg">รายการสินค้าที่ถูกขาย</h2>
+              <span id="sold-table-count" class="px-2 py-0.5 rounded-sm bg-dark-surface-container-high border border-dark-outline-variant font-mono text-label-sm text-dark-secondary tabular-nums" data-design-text-token="label-sm">6 รายการ</span>
+            </div>
+            <p class="text-body-md text-dark-on-surface-variant" data-design-text-token="body-md">เรียงลำดับจากสินค้าที่ขายได้เยอะที่สุดไปน้อยที่สุด พร้อมยอดขายรวมและสต็อกคงเหลือ</p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <!-- Search -->
+            <div class="relative flex-1 sm:flex-initial">
+              <span class="material-symbols-outlined text-[18px] text-dark-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+              <input type="text" id="sold-search" placeholder="ค้นหาชื่อสินค้า, SKU, รุ่นรถ..." aria-label="ค้นหารายการสินค้าที่ถูกขาย" class="w-full sm:w-64 pl-9 pr-3 py-gutter-sm rounded bg-dark-surface-container-lowest border border-dark-outline-variant text-body-md text-dark-on-surface placeholder:text-dark-on-surface-variant focus:border-dark-secondary focus:ring-0">
+            </div>
+
+            <!-- Sort Select -->
+            <label class="flex items-center">
+              <span class="sr-only text-label-sm" data-design-text-token="label-sm">เรียงลำดับ</span>
+              <select id="sold-sort" aria-label="เรียงลำดับรายการสินค้าที่ถูกขาย" class="rounded bg-dark-surface-container-lowest border border-dark-outline-variant text-body-md text-dark-on-surface py-gutter-sm pl-gutter-sm pr-8 focus:border-dark-secondary focus:ring-0">
+                <option value="qty-desc" selected>จำนวนที่ขายได้: มาก → น้อย</option>
+                <option value="qty-asc">จำนวนที่ขายได้: น้อย → มาก</option>
+                <option value="rev-desc">ยอดขายรวม: มาก → น้อย</option>
+                <option value="rev-asc">ยอดขายรวม: น้อย → มาก</option>
+                <option value="price-desc">ราคาขายเฉลี่ย: มาก → น้อย</option>
+                <option value="price-asc">ราคาขายเฉลี่ย: น้อย → มาก</option>
+                <option value="stock-desc">สต็อกคงเหลือ: มาก → น้อย</option>
+                <option value="stock-asc">สต็อกคงเหลือ: น้อย → มาก</option>
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-dark-surface-container-lowest border-b border-dark-outline-variant text-label-md text-dark-on-surface-variant">
+                <th class="py-gutter-sm px-gutter-md font-label font-medium" data-design-text-token="label-md">
+                  <button type="button" data-sort-col="name" class="inline-flex items-center gap-1 hover:text-dark-on-surface transition-colors">
+                    <span>อันดับ / สินค้า / รหัส SKU</span>
+                    <span class="material-symbols-outlined text-[15px] sort-icon text-dark-on-surface-variant" aria-hidden="true">unfold_more</span>
+                  </button>
+                </th>
+                <th class="py-gutter-sm px-gutter-md font-label font-medium" data-design-text-token="label-md">
+                  <button type="button" data-sort-col="model" class="inline-flex items-center gap-1 hover:text-dark-on-surface transition-colors">
+                    <span>รุ่นรถที่รองรับ</span>
+                    <span class="material-symbols-outlined text-[15px] sort-icon text-dark-on-surface-variant" aria-hidden="true">unfold_more</span>
+                  </button>
+                </th>
+                <th class="py-gutter-sm px-gutter-md font-label font-medium text-right" data-design-text-token="label-md">
+                  <button type="button" data-sort-col="qty" class="inline-flex items-center justify-end gap-1 hover:text-dark-on-surface transition-colors text-dark-secondary">
+                    <span>จำนวนที่ขายได้</span>
+                    <span class="material-symbols-outlined text-[15px] sort-icon text-dark-secondary" aria-hidden="true">arrow_downward</span>
+                  </button>
+                </th>
+                <th class="py-gutter-sm px-gutter-md font-label font-medium text-right" data-design-text-token="label-md">
+                  <button type="button" data-sort-col="price" class="inline-flex items-center justify-end gap-1 hover:text-dark-on-surface transition-colors">
+                    <span>ราคาขายเฉลี่ย</span>
+                    <span class="material-symbols-outlined text-[15px] sort-icon text-dark-on-surface-variant" aria-hidden="true">unfold_more</span>
+                  </button>
+                </th>
+                <th class="py-gutter-sm px-gutter-md font-label font-medium text-right" data-design-text-token="label-md">
+                  <button type="button" data-sort-col="rev" class="inline-flex items-center justify-end gap-1 hover:text-dark-on-surface transition-colors">
+                    <span>ยอดขายรวม</span>
+                    <span class="material-symbols-outlined text-[15px] sort-icon text-dark-on-surface-variant" aria-hidden="true">unfold_more</span>
+                  </button>
+                </th>
+                <th class="py-gutter-sm px-gutter-md font-label font-medium text-center" data-design-text-token="label-md">
+                  <button type="button" data-sort-col="tier" class="inline-flex items-center justify-center gap-1 hover:text-dark-on-surface transition-colors">
+                    <span>สถานะยอดขาย</span>
+                    <span class="material-symbols-outlined text-[15px] sort-icon text-dark-on-surface-variant" aria-hidden="true">unfold_more</span>
+                  </button>
+                </th>
+                <th class="py-gutter-sm px-gutter-md font-label font-medium text-right" data-design-text-token="label-md">
+                  <button type="button" data-sort-col="stock" class="inline-flex items-center justify-end gap-1 hover:text-dark-on-surface transition-colors">
+                    <span>สต็อกคงเหลือ</span>
+                    <span class="material-symbols-outlined text-[15px] sort-icon text-dark-on-surface-variant" aria-hidden="true">unfold_more</span>
+                  </button>
+                </th>
+              </tr>
+            </thead>
+            <tbody id="sold-products-tbody" class="divide-y divide-dark-outline-variant">
+            <tr class="hover:bg-dark-surface-container-high/50 transition-colors">
+              <td class="py-gutter-md px-gutter-md">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="font-mono text-label-sm text-dark-on-surface-variant w-5 shrink-0 tabular-nums" data-design-text-token="label-sm">#1</span>
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrApeia6tgteQx3yqJ-Rh5h9XaNqLcI72Q7XDjDkeR84R36usLQZyRV3q9tUqAuBDHwlBpQIted8_Kn_bsi0cfBERVCbFpkt3Jk7eihBtNlekGYNk4Y4Syc23uj11iqWHNLwXZcB1PTbALJa9SFYjAyCR8-ltVlPdFfELOS1YJK0SCoqFnVss8SO3XloFt3akAS6h59R6TmxaXr_jDZJ-VMv_WuHHhFbA-KEQsp_AsOPl2-4L9rTordoW5TNhV4" alt="ปั๊ม HP MU-FAC CNC 5 แกน" class="w-11 h-11 rounded-sm object-cover border border-dark-outline-variant shrink-0 bg-dark-surface-container-lowest">
+                  <div class="flex flex-col min-w-0">
+                    <span class="font-headline text-title-md text-dark-on-surface truncate" data-design-text-token="title-md">ปั๊ม HP MU-FAC CNC 5 แกน</span>
+                    <span class="font-mono text-label-sm text-dark-on-surface-variant" data-design-text-token="label-sm">MF-HP-001</span>
+                  </div>
+                </div>
+              </td>
+              <td class="py-gutter-md px-gutter-md">
+                <span class="text-body-md text-dark-on-surface-variant" data-design-text-token="body-md">Lead 125 / Giorno+ / Wave</span>
+              </td>
+              <td class="py-gutter-md px-gutter-md text-right">
+                <div class="flex flex-col items-end gap-1">
+                  <span class="font-headline text-title-md text-dark-on-surface tabular-nums" data-design-text-token="title-md">436 ชิ้น</span>
+                  <div class="w-24 h-1.5 rounded-full bg-dark-surface-container-lowest overflow-hidden">
+                    <div class="h-full rounded-full" style="width: 100%; background-color: #DC2626;"></div>
+                  </div>
+                </div>
+              </td>
+              <td class="py-gutter-md px-gutter-md text-right">
+                <span class="font-mono text-body-md text-dark-on-surface-variant tabular-nums" data-design-text-token="body-md">฿2,450</span>
+              </td>
+              <td class="py-gutter-md px-gutter-md text-right">
+                <span class="font-headline text-title-md text-dark-secondary tabular-nums" data-design-text-token="title-md">฿1,068,200</span>
+              </td>
+              <td class="py-gutter-md px-gutter-md text-center">
+                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-sm bg-success/15 text-success font-label text-label-sm" data-design-text-token="label-sm">ขายดี</span>
+              </td>
+              <td class="py-gutter-md px-gutter-md text-right">
+                <span class="font-mono text-body-md text-dark-on-surface tabular-nums" data-design-text-token="body-md">38 ชิ้น</span>
+              </td>
+            </tr>
+          
+            <tr class="hover:bg-dark-surface-container-high/50 transition-colors">
+              <td class="py-gutter-md px-gutter-md">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="font-mono text-label-sm text-dark-on-surface-variant w-5 shrink-0 tabular-nums" data-design-text-token="label-sm">#2</span>
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrBxm_3H5-KrMrp-QlnUUE8fEwjfA2vy7pAeH0uEg2t7zrjyPOGdD8jKndE3eZoXdnusQeoehHd1gJ6qgUOTefU8_tqD4fRZwSQ4M0QzTIjOS-ZXiNUDcEmDpqSAYBX48_--TuHaSkTkZ63EEN-1HMq8YOF3BMROdiaIF9dF5c7W0shvst1bABjKa-5ST-PnjRBpA297Y_gvcFhqaSmWYbVFxO8hbNikIXUvm4-SKEBFun0kDhEuPkSiOHozEA" alt="จานเบรกแต่ง CNC 220 มม." class="w-11 h-11 rounded-sm object-cover border border-dark-outline-variant shrink-0 bg-dark-surface-container-lowest" data-stitch-original-src="14af7e33a37b89dc===../../images/part_brake_disc_set.jpg">
+                  <div class="flex flex-col min-w-0">
+                    <span class="font-headline text-title-md text-dark-on-surface truncate" data-design-text-token="title-md">จานเบรกแต่ง CNC 220 มม.</span>
+                    <span class="font-mono text-label-sm text-dark-on-surface-variant" data-design-text-token="label-sm">MF-DISC-220</span>
+                  </div>
+                </div>
+              </td>
+              <td class="py-gutter-md px-gutter-md">
+                <span class="text-body-md text-dark-on-surface-variant" data-design-text-token="body-md">PCX 160 / Giorno+</span>
+              </td>
+              <td class="py-gutter-md px-gutter-md text-right">
+                <div class="flex flex-col items-end gap-1">
+                  <span class="font-headline text-title-md text-dark-on-surface tabular-nums" data-design-text-token="title-md">308 ชิ้น</span>
+                  <div class="w-24 h-1.5 rounded-full bg-dark-surface-container-lowest overflow-hidden">
+                    <div class="h-full rounded-full" style="width: 71%; background-color: #FACC15;"></div>
+                  </div>
+                </div>
+              </td>
+              <td class="py-gutter-md px-gutter-md text-right">
+                <span class="font-mono text-body-md text-dark-on-surface-variant tabular-nums" data-design-text-token="body-md">฿2,950</span>
+              </td>
+              <td class="py-gutter-md px-gutter-md text-right">
+                <span class="font-headline text-title-md text-dark-secondary tabular-nums" data-design-text-token="title-md">฿908,600</span>
+              </td>
+              <td class="py-gutter-md px-gutter-md text-center">
+                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-sm bg-success/15 text-success font-label text-label-sm" data-design-text-token="label-sm">ขายดี</span>
+              </td>
+              <td class="py-gutter-md px-gutter-md text-right">
+                <span class="font-mono text-body-md text-dark-on-surface tabular-nums" data-design-text-token="body-md">14 ชิ้น</span>
+              </td>
+            </tr>
+          
+            <tr class="hover:bg-dark-surface-container-high/50 transition-colors">
+              <td class="py-gutter-md px-gutter-md">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="font-mono text-label-sm text-dark-on-surface-variant w-5 shrink-0 tabular-nums" data-design-text-token="label-sm">#3</span>
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrAH22SWIj9wnjImv1d3EbRGCzPU3Y95Yb4pIrB-aPcXpl9KZSfZJF7tI4I7Oj0ob4jZqGplmJOUfe3TXQNLxwZO_Uyt0f3VGK1RxKgkTwhQHSliz6WJjPMNWXF4XdVcXe6NG6Md2bAuQJChZ3jxg0-28OEufdLnTtAaJ_aG7HjgD0PB59XQeSb8v5UOL3Avt644yqCotTI9XwGybaDKilaG8-6NaNZw3Y7xjpJk0jxArA0DbdgWkvKk-w" alt="ฝาปิดปั๊มเดิม 2-Tone CNC" class="w-11 h-11 rounded-sm object-cover border border-dark-outline-variant shrink-0 bg-dark-surface-container-lowest">
+                  <div class="flex flex-col min-w-0">
+                    <span class="font-headline text-title-md text-dark-on-surface truncate" data-design-text-token="title-md">ฝาปิดปั๊มเดิม 2-Tone CNC</span>
+                    <span class="font-mono text-label-sm text-dark-on-surface-variant" data-design-text-token="label-sm">MF-CVR-009</span>
+                  </div>
+                </div>
+              </td>
+              <td class="py-gutter-md px-gutter-md">
+                <span class="text-body-md text-dark-on-surface-variant" data-design-text-token="body-md">Lead 125 / Giorno+ / PCX 160</span>
+              </td>
+              <td class="py-gutter-md px-gutter-md text-right">
+                <div class="flex flex-col items-end gap-1">
+                  <span class="font-headline text-title-md text-dark-on-surface tabular-nums" data-design-text-token="title-md">231 ชิ้น</span>
+                  <div class="w-24 h-1.5 rounded-full bg-dark-surface-container-lowest overflow-hidden">
+                    <div class="h-full rounded-full" style="width: 53%; background-color: #22C55E;"></div>
+                  </div>
+                </div>
+              </td>
+              <td class="py-gutter-md px-gutter-md text-right">
+                <span class="font-mono text-body-md text-dark-on-surface-variant tabular-nums" data-design-text-token="body-md">฿680</span>
+              </td>
+              <td class="py-gutter-md px-gutter-md text-right">
+                <span class="font-headline text-title-md text-dark-secondary tabular-nums" data-design-text-token="title-md">฿157,080</span>
+              </td>
+              <td class="py-gutter-md px-gutter-md text-center">
+                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-sm bg-dark-secondary/15 text-dark-secondary font-label text-label-sm" data-design-text-token="label-sm">ปานกลาง</span>
+              </td>
+              <td class="py-gutter-md px-gutter-md text-right">
+                <span class="font-mono text-body-md text-dark-on-surface tabular-nums" data-design-text-token="body-md">64 ชิ้น</span>
+              </td>
+            </tr>
+          
+            <tr class="hover:bg-dark-surface-container-high/50 transition-colors">
+              <td class="py-gutter-md px-gutter-md">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="font-mono text-label-sm text-dark-on-surface-variant w-5 shrink-0 tabular-nums" data-design-text-token="label-sm">#4</span>
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrApeia6tgteQx3yqJ-Rh5h9XaNqLcI72Q7XDjDkeR84R36usLQZyRV3q9tUqAuBDHwlBpQIted8_Kn_bsi0cfBERVCbFpkt3Jk7eihBtNlekGYNk4Y4Syc23uj11iqWHNLwXZcB1PTbALJa9SFYjAyCR8-ltVlPdFfELOS1YJK0SCoqFnVss8SO3XloFt3akAS6h59R6TmxaXr_jDZJ-VMv_WuHHhFbA-KEQsp_AsOPl2-4L9rTordoW5TNhV4" alt="ปั๊มค้างคาว Series 7" class="w-11 h-11 rounded-sm object-cover border border-dark-outline-variant shrink-0 bg-dark-surface-container-lowest">
+                  <div class="flex flex-col min-w-0">
+                    <span class="font-headline text-title-md text-dark-on-surface truncate" data-design-text-token="title-md">ปั๊มค้างคาว Series 7</span>
+                    <span class="font-mono text-label-sm text-dark-on-surface-variant" data-design-text-token="label-sm">MF-BAT-007</span>
+                  </div>
+                </div>
+              </td>
+              <td class="py-gutter-md px-gutter-md">
+                <span class="text-body-md text-dark-on-surface-variant" data-design-text-token="body-md">Wave 110i / Wave 125i</span>
+              </td>
+              <td class="py-gutter-md px-gutter-md text-right">
+                <div class="flex flex-col items-end gap-1">
+                  <span class="font-headline text-title-md text-dark-on-surface tabular-nums" data-design-text-token="title-md">154 ชิ้น</span>
+                  <div class="w-24 h-1.5 rounded-full bg-dark-surface-container-lowest overflow-hidden">
+                    <div class="h-full rounded-full" style="width: 35%; background-color: #38BDF8;"></div>
+                  </div>
+                </div>
+              </td>
+              <td class="py-gutter-md px-gutter-md text-right">
+                <span class="font-mono text-body-md text-dark-on-surface-variant tabular-nums" data-design-text-token="body-md">฿1,350</span>
+              </td>
+              <td class="py-gutter-md px-gutter-md text-right">
+                <span class="font-headline text-title-md text-dark-secondary tabular-nums" data-design-text-token="title-md">฿207,900</span>
+              </td>
+              <td class="py-gutter-md px-gutter-md text-center">
+                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-sm bg-dark-secondary/15 text-dark-secondary font-label text-label-sm" data-design-text-token="label-sm">ปานกลาง</span>
+              </td>
+              <td class="py-gutter-md px-gutter-md text-right">
+                <span class="font-mono text-body-md text-dark-on-surface tabular-nums" data-design-text-token="body-md">19 ชิ้น</span>
+              </td>
+            </tr>
+          
+            <tr class="hover:bg-dark-surface-container-high/50 transition-colors">
+              <td class="py-gutter-md px-gutter-md">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="font-mono text-label-sm text-dark-on-surface-variant w-5 shrink-0 tabular-nums" data-design-text-token="label-sm">#5</span>
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrAH22SWIj9wnjImv1d3EbRGCzPU3Y95Yb4pIrB-aPcXpl9KZSfZJF7tI4I7Oj0ob4jZqGplmJOUfe3TXQNLxwZO_Uyt0f3VGK1RxKgkTwhQHSliz6WJjPMNWXF4XdVcXe6NG6Md2bAuQJChZ3jxg0-28OEufdLnTtAaJ_aG7HjgD0PB59XQeSb8v5UOL3Avt644yqCotTI9XwGybaDKilaG8-6NaNZw3Y7xjpJk0jxArA0DbdgWkvKk-w" alt="ชุดบูทไมล์ + บูทล้อ CNC" class="w-11 h-11 rounded-sm object-cover border border-dark-outline-variant shrink-0 bg-dark-surface-container-lowest">
+                  <div class="flex flex-col min-w-0">
+                    <span class="font-headline text-title-md text-dark-on-surface truncate" data-design-text-token="title-md">ชุดบูทไมล์ + บูทล้อ CNC</span>
+                    <span class="font-mono text-label-sm text-dark-on-surface-variant" data-design-text-token="label-sm">MF-BSH-012</span>
+                  </div>
+                </div>
+              </td>
+              <td class="py-gutter-md px-gutter-md">
+                <span class="text-body-md text-dark-on-surface-variant" data-design-text-token="body-md">Lead 125 / Mio / Fino</span>
+              </td>
+              <td class="py-gutter-md px-gutter-md text-right">
+                <div class="flex flex-col items-end gap-1">
+                  <span class="font-headline text-title-md text-dark-on-surface tabular-nums" data-design-text-token="title-md">103 ชิ้น</span>
+                  <div class="w-24 h-1.5 rounded-full bg-dark-surface-container-lowest overflow-hidden">
+                    <div class="h-full rounded-full" style="width: 24%; background-color: #F59E0B;"></div>
+                  </div>
+                </div>
+              </td>
+              <td class="py-gutter-md px-gutter-md text-right">
+                <span class="font-mono text-body-md text-dark-on-surface-variant tabular-nums" data-design-text-token="body-md">฿590</span>
+              </td>
+              <td class="py-gutter-md px-gutter-md text-right">
+                <span class="font-headline text-title-md text-dark-secondary tabular-nums" data-design-text-token="title-md">฿60,770</span>
+              </td>
+              <td class="py-gutter-md px-gutter-md text-center">
+                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-sm bg-warning/15 text-warning font-label text-label-sm" data-design-text-token="label-sm">ขายน้อย</span>
+              </td>
+              <td class="py-gutter-md px-gutter-md text-right">
+                <span class="font-mono text-body-md text-dark-on-surface tabular-nums" data-design-text-token="body-md">42 ชิ้น</span>
+              </td>
+            </tr>
+          
+            <tr class="hover:bg-dark-surface-container-high/50 transition-colors">
+              <td class="py-gutter-md px-gutter-md">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="font-mono text-label-sm text-dark-on-surface-variant w-5 shrink-0 tabular-nums" data-design-text-token="label-sm">#6</span>
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrApeia6tgteQx3yqJ-Rh5h9XaNqLcI72Q7XDjDkeR84R36usLQZyRV3q9tUqAuBDHwlBpQIted8_Kn_bsi0cfBERVCbFpkt3Jk7eihBtNlekGYNk4Y4Syc23uj11iqWHNLwXZcB1PTbALJa9SFYjAyCR8-ltVlPdFfELOS1YJK0SCoqFnVss8SO3XloFt3akAS6h59R6TmxaXr_jDZJ-VMv_WuHHhFbA-KEQsp_AsOPl2-4L9rTordoW5TNhV4" alt="ปั๊ม JOG 2POT Racing" class="w-11 h-11 rounded-sm object-cover border border-dark-outline-variant shrink-0 bg-dark-surface-container-lowest">
+                  <div class="flex flex-col min-w-0">
+                    <span class="font-headline text-title-md text-dark-on-surface truncate" data-design-text-token="title-md">ปั๊ม JOG 2POT Racing</span>
+                    <span class="font-mono text-label-sm text-dark-on-surface-variant" data-design-text-token="label-sm">MF-JOG-004</span>
+                  </div>
+                </div>
+              </td>
+              <td class="py-gutter-md px-gutter-md">
+                <span class="text-body-md text-dark-on-surface-variant" data-design-text-token="body-md">Mio / Fino / Click</span>
+              </td>
+              <td class="py-gutter-md px-gutter-md text-right">
+                <div class="flex flex-col items-end gap-1">
+                  <span class="font-headline text-title-md text-dark-on-surface tabular-nums" data-design-text-token="title-md">52 ชิ้น</span>
+                  <div class="w-24 h-1.5 rounded-full bg-dark-surface-container-lowest overflow-hidden">
+                    <div class="h-full rounded-full" style="width: 12%; background-color: #A855F7;"></div>
+                  </div>
+                </div>
+              </td>
+              <td class="py-gutter-md px-gutter-md text-right">
+                <span class="font-mono text-body-md text-dark-on-surface-variant tabular-nums" data-design-text-token="body-md">฿1,615</span>
+              </td>
+              <td class="py-gutter-md px-gutter-md text-right">
+                <span class="font-headline text-title-md text-dark-secondary tabular-nums" data-design-text-token="title-md">฿83,950</span>
+              </td>
+              <td class="py-gutter-md px-gutter-md text-center">
+                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-sm bg-warning/15 text-warning font-label text-label-sm" data-design-text-token="label-sm">ขายน้อย</span>
+              </td>
+              <td class="py-gutter-md px-gutter-md text-right">
+                <span class="font-mono text-body-md text-warning tabular-nums" data-design-text-token="body-md">7 ชิ้น</span>
+              </td>
+            </tr>
+          </tbody>
+          </table>
+        </div>
+
+        <div id="sold-empty-state" hidden class="py-gutter-xl px-gutter-md text-center flex flex-col items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-[36px] text-dark-on-surface-variant" aria-hidden="true">search_off</span>
+          <p class="text-body-md text-dark-on-surface-variant" data-design-text-token="body-md">ไม่พบรายการสินค้าที่ตรงกับคำค้นหา</p>
+        </div>
+      </section>
+    </main>
+
+    <!-- Admin Footer -->
+    <footer class="bg-dark-surface-container-lowest border-t border-dark-outline-variant py-gutter-lg px-gutter-md md:px-page-margin">
+      <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-gutter-sm">
+        <span class="text-label-sm text-dark-on-surface-variant" data-design-text-token="label-sm">© 2026 MU-FAC BACK OFFICE • บจก. เสรีกรุ๊ป จำกัด</span>
+        <span class="text-label-sm text-dark-secondary" data-design-text-token="label-sm">Facebook: Mufactory35 | LINE OA: @mufactory35</span>
+      </div>
+    </footer>
+  </div>
+
+  <script data-stitch-original-script="f20c4ffabb1075e5===../../images/part_brake_caliper.jpg|||14af7e33a37b89dc===../../images/part_brake_disc_set.jpg|||e05fc4b10b6a0e60===../../images/part_cnc_cover.jpg|||f20c4ffabb1075e5===../../images/part_brake_caliper.jpg|||e05fc4b10b6a0e60===../../images/part_cnc_cover.jpg|||f20c4ffabb1075e5===../../images/part_brake_caliper.jpg|||f20c4ffabb1075e5===../../images/part_brake_caliper.jpg|||14af7e33a37b89dc===../../images/part_brake_disc_set.jpg|||e05fc4b10b6a0e60===../../images/part_cnc_cover.jpg|||f20c4ffabb1075e5===../../images/part_brake_caliper.jpg|||e05fc4b10b6a0e60===../../images/part_cnc_cover.jpg|||f20c4ffabb1075e5===../../images/part_brake_caliper.jpg">
+    (function () {
+      const PERIOD_DATA = {
+        monthly: {
+          title: 'กราฟรายได้ต่อเดือน (ปี 2569)',
+          subtitle: 'เปรียบเทียบยอดขายรวมรายเดือน (บาท) — ชี้หรือกดแท่งกราฟเพื่อดูรายละเอียด',
+          kpi: {
+            revenue: '฿2,486,500',
+            revenueGrowth: '+14.8%',
+            revenueSub: 'เทียบกับช่วงปีก่อนหน้า (฿2,165,900)',
+            units: '1,284 ชิ้น',
+            unitsGrowth: '+9.4%',
+            unitsSub: 'เฉลี่ย 107 ชิ้น / เดือน',
+            topSku: 'ปั๊ม HP CNC 5 แกน',
+            topSub: 'ขายแล้ว 436 ชิ้น (34.0% ของยอดขาย)',
+            orders: '342 บิล',
+            ordersAvg: '฿7,270 / บิล',
+            ordersSub: 'รวมขายส่งในประเทศ & ต่างประเทศ'
+          },
+          series: [
+            { label: 'ม.ค.', fullLabel: 'ม.ค. 2569', revenue: 168000, qty: 86 },
+            { label: 'ก.พ.', fullLabel: 'ก.พ. 2569', revenue: 182500, qty: 94 },
+            { label: 'มี.ค.', fullLabel: 'มี.ค. 2569', revenue: 195000, qty: 102 },
+            { label: 'เม.ย.', fullLabel: 'เม.ย. 2569', revenue: 174200, qty: 89 },
+            { label: 'พ.ค.', fullLabel: 'พ.ค. 2569', revenue: 210400, qty: 110 },
+            { label: 'มิ.ย.', fullLabel: 'มิ.ย. 2569', revenue: 198600, qty: 101 },
+            { label: 'ก.ค.', fullLabel: 'ก.ค. 2569', revenue: 204800, qty: 105 },
+            { label: 'ส.ค.', fullLabel: 'ส.ค. 2569', revenue: 218900, qty: 114 },
+            { label: 'ก.ย.', fullLabel: 'ก.ย. 2569', revenue: 192300, qty: 98 },
+            { label: 'ต.ค.', fullLabel: 'ต.ค. 2569', revenue: 226400, qty: 118 },
+            { label: 'พ.ย.', fullLabel: 'พ.ย. 2569', revenue: 230000, qty: 119 },
+            { label: 'ธ.ค.', fullLabel: 'ธ.ค. 2569 (ยอดสูงสุด)', revenue: 285400, qty: 148 }
+          ],
+          products: [
+            {
+              sku: 'MF-HP-001',
+              name: 'ปั๊ม HP MU-FAC CNC 5 แกน',
+              model: 'Lead 125 / Giorno+ / Wave',
+              image: 'https://lh3.googleusercontent.com/aida/ALJJyrBRwyU_fgEgdSA7oeyb7jOgglCf5lkfwIR3PktPMWMjsXemGIrmVZEgsgvB6E9JDopC9fQdJqh711bol1rc-cTmyE3t1MlHfj5EerkAvE1Ijuae5b6JXC3mtox7NLuhXTTidx8j20vbLBntXIY5Xnh-fo9iWGj9sGp_LdNvb2xYZaBVDb9yVZYN1ebPaR97d3m6ubhXwIJDuOeQP3VdOO4UiWCZIRCNr0uqiLA1Xw18wAdZLKV0FKXRAvx0XA',
+              qty: 436,
+              unitPrice: 2450,
+              revenue: 1068200,
+              stock: 38,
+              color: '#DC2626',
+              tier: 'top'
+            },
+            {
+              sku: 'MF-DISC-220',
+              name: 'จานเบรกแต่ง CNC 220 มม.',
+              model: 'PCX 160 / Giorno+',
+              image: 'https://lh3.googleusercontent.com/aida/ALJJyrBxm_3H5-KrMrp-QlnUUE8fEwjfA2vy7pAeH0uEg2t7zrjyPOGdD8jKndE3eZoXdnusQeoehHd1gJ6qgUOTefU8_tqD4fRZwSQ4M0QzTIjOS-ZXiNUDcEmDpqSAYBX48_--TuHaSkTkZ63EEN-1HMq8YOF3BMROdiaIF9dF5c7W0shvst1bABjKa-5ST-PnjRBpA297Y_gvcFhqaSmWYbVFxO8hbNikIXUvm4-SKEBFun0kDhEuPkSiOHozEA',
+              qty: 308,
+              unitPrice: 2950,
+              revenue: 908600,
+              stock: 14,
+              color: '#FACC15',
+              tier: 'top'
+            },
+            {
+              sku: 'MF-CVR-009',
+              name: 'ฝาปิดปั๊มเดิม 2-Tone CNC',
+              model: 'Lead 125 / Giorno+ / PCX 160',
+              image: 'https://lh3.googleusercontent.com/aida/ALJJyrCq605Jlqs39zmURQPbS7r-quN3c0TWYjH6G0x9pIcHPEtlITJtGr0Vw42UWoF9ayUU5d-xy2xyf8SmmY493dShHnFKyjg4ZwO4b89GPFCKC_2w53SA0QwTAPFMhdU4FUfRsXBhJnVSG5m_pZgGoMy0EY3s70InEeel5VmYWPF6lKWu3jSKUQp44E_LuMCbcjrVKMp9F69BWioI8_dqp7jTkI1aFtP6IwI3vZiEfIpJGzXodC7mdAyO',
+              qty: 231,
+              unitPrice: 680,
+              revenue: 157080,
+              stock: 64,
+              color: '#22C55E',
+              tier: 'mid'
+            },
+            {
+              sku: 'MF-BAT-007',
+              name: 'ปั๊มค้างคาว Series 7',
+              model: 'Wave 110i / Wave 125i',
+              image: 'https://lh3.googleusercontent.com/aida/ALJJyrBRwyU_fgEgdSA7oeyb7jOgglCf5lkfwIR3PktPMWMjsXemGIrmVZEgsgvB6E9JDopC9fQdJqh711bol1rc-cTmyE3t1MlHfj5EerkAvE1Ijuae5b6JXC3mtox7NLuhXTTidx8j20vbLBntXIY5Xnh-fo9iWGj9sGp_LdNvb2xYZaBVDb9yVZYN1ebPaR97d3m6ubhXwIJDuOeQP3VdOO4UiWCZIRCNr0uqiLA1Xw18wAdZLKV0FKXRAvx0XA',
+              qty: 154,
+              unitPrice: 1350,
+              revenue: 207900,
+              stock: 19,
+              color: '#38BDF8',
+              tier: 'mid'
+            },
+            {
+              sku: 'MF-BSH-012',
+              name: 'ชุดบูทไมล์ + บูทล้อ CNC',
+              model: 'Lead 125 / Mio / Fino',
+              image: 'https://lh3.googleusercontent.com/aida/ALJJyrCq605Jlqs39zmURQPbS7r-quN3c0TWYjH6G0x9pIcHPEtlITJtGr0Vw42UWoF9ayUU5d-xy2xyf8SmmY493dShHnFKyjg4ZwO4b89GPFCKC_2w53SA0QwTAPFMhdU4FUfRsXBhJnVSG5m_pZgGoMy0EY3s70InEeel5VmYWPF6lKWu3jSKUQp44E_LuMCbcjrVKMp9F69BWioI8_dqp7jTkI1aFtP6IwI3vZiEfIpJGzXodC7mdAyO',
+              qty: 103,
+              unitPrice: 590,
+              revenue: 60770,
+              stock: 42,
+              color: '#F59E0B',
+              tier: 'low'
+            },
+            {
+              sku: 'MF-JOG-004',
+              name: 'ปั๊ม JOG 2POT Racing',
+              model: 'Mio / Fino / Click',
+              image: 'https://lh3.googleusercontent.com/aida/ALJJyrBRwyU_fgEgdSA7oeyb7jOgglCf5lkfwIR3PktPMWMjsXemGIrmVZEgsgvB6E9JDopC9fQdJqh711bol1rc-cTmyE3t1MlHfj5EerkAvE1Ijuae5b6JXC3mtox7NLuhXTTidx8j20vbLBntXIY5Xnh-fo9iWGj9sGp_LdNvb2xYZaBVDb9yVZYN1ebPaR97d3m6ubhXwIJDuOeQP3VdOO4UiWCZIRCNr0uqiLA1Xw18wAdZLKV0FKXRAvx0XA',
+              qty: 52,
+              unitPrice: 1615,
+              revenue: 83950,
+              stock: 7,
+              color: '#A855F7',
+              tier: 'low'
+            }
+          ]
+        },
+        yearly: {
+          title: 'กราฟรายได้ต่อปี (พ.ศ. 2565 – 2569)',
+          subtitle: 'เปรียบเทียบการเติบโตของรายได้รายปี (บาท) — ชี้หรือกดแท่งกราฟเพื่อดูรายละเอียด',
+          kpi: {
+            revenue: '฿9,842,000',
+            revenueGrowth: '+22.4%',
+            revenueSub: 'ยอดขายสะสม 5 ปีล่าสุด (2565–2569)',
+            units: '5,190 ชิ้น',
+            unitsGrowth: '+18.2%',
+            unitsSub: 'เฉลี่ย 1,038 ชิ้น / ปี',
+            topSku: 'ปั๊ม HP CNC 5 แกน',
+            topSub: 'ขายแล้ว 1,765 ชิ้น (34.0% ของยอดขาย)',
+            orders: '1,390 บิล',
+            ordersAvg: '฿7,080 / บิล',
+            ordersSub: 'ลูกค้าอู่แต่งและตัวแทนจำหน่าย'
+          },
+          series: [
+            { label: '2565', fullLabel: 'ปี 2565', revenue: 1420000, qty: 760 },
+            { label: '2566', fullLabel: 'ปี 2566', revenue: 1715000, qty: 912 },
+            { label: '2567', fullLabel: 'ปี 2567', revenue: 2054600, qty: 1094 },
+            { label: '2568', fullLabel: 'ปี 2568', revenue: 2165900, qty: 1140 },
+            { label: '2569', fullLabel: 'ปี 2569 (ยอดสูงสุด)', revenue: 2486500, qty: 1284 }
+          ],
+          products: [
+            {
+              sku: 'MF-HP-001',
+              name: 'ปั๊ม HP MU-FAC CNC 5 แกน',
+              model: 'Lead 125 / Giorno+ / Wave',
+              image: 'https://lh3.googleusercontent.com/aida/ALJJyrBRwyU_fgEgdSA7oeyb7jOgglCf5lkfwIR3PktPMWMjsXemGIrmVZEgsgvB6E9JDopC9fQdJqh711bol1rc-cTmyE3t1MlHfj5EerkAvE1Ijuae5b6JXC3mtox7NLuhXTTidx8j20vbLBntXIY5Xnh-fo9iWGj9sGp_LdNvb2xYZaBVDb9yVZYN1ebPaR97d3m6ubhXwIJDuOeQP3VdOO4UiWCZIRCNr0uqiLA1Xw18wAdZLKV0FKXRAvx0XA',
+              qty: 1765,
+              unitPrice: 2420,
+              revenue: 4271300,
+              stock: 38,
+              color: '#DC2626',
+              tier: 'top'
+            },
+            {
+              sku: 'MF-DISC-220',
+              name: 'จานเบรกแต่ง CNC 220 มม.',
+              model: 'PCX 160 / Giorno+',
+              image: 'https://lh3.googleusercontent.com/aida/ALJJyrBxm_3H5-KrMrp-QlnUUE8fEwjfA2vy7pAeH0uEg2t7zrjyPOGdD8jKndE3eZoXdnusQeoehHd1gJ6qgUOTefU8_tqD4fRZwSQ4M0QzTIjOS-ZXiNUDcEmDpqSAYBX48_--TuHaSkTkZ63EEN-1HMq8YOF3BMROdiaIF9dF5c7W0shvst1bABjKa-5ST-PnjRBpA297Y_gvcFhqaSmWYbVFxO8hbNikIXUvm4-SKEBFun0kDhEuPkSiOHozEA',
+              qty: 1245,
+              unitPrice: 2900,
+              revenue: 3610500,
+              stock: 14,
+              color: '#FACC15',
+              tier: 'top'
+            },
+            {
+              sku: 'MF-CVR-009',
+              name: 'ฝาปิดปั๊มเดิม 2-Tone CNC',
+              model: 'Lead 125 / Giorno+ / PCX 160',
+              image: 'https://lh3.googleusercontent.com/aida/ALJJyrCq605Jlqs39zmURQPbS7r-quN3c0TWYjH6G0x9pIcHPEtlITJtGr0Vw42UWoF9ayUU5d-xy2xyf8SmmY493dShHnFKyjg4ZwO4b89GPFCKC_2w53SA0QwTAPFMhdU4FUfRsXBhJnVSG5m_pZgGoMy0EY3s70InEeel5VmYWPF6lKWu3jSKUQp44E_LuMCbcjrVKMp9F69BWioI8_dqp7jTkI1aFtP6IwI3vZiEfIpJGzXodC7mdAyO',
+              qty: 934,
+              unitPrice: 660,
+              revenue: 616440,
+              stock: 64,
+              color: '#22C55E',
+              tier: 'mid'
+            },
+            {
+              sku: 'MF-BAT-007',
+              name: 'ปั๊มค้างคาว Series 7',
+              model: 'Wave 110i / Wave 125i',
+              image: 'https://lh3.googleusercontent.com/aida/ALJJyrBRwyU_fgEgdSA7oeyb7jOgglCf5lkfwIR3PktPMWMjsXemGIrmVZEgsgvB6E9JDopC9fQdJqh711bol1rc-cTmyE3t1MlHfj5EerkAvE1Ijuae5b6JXC3mtox7NLuhXTTidx8j20vbLBntXIY5Xnh-fo9iWGj9sGp_LdNvb2xYZaBVDb9yVZYN1ebPaR97d3m6ubhXwIJDuOeQP3VdOO4UiWCZIRCNr0uqiLA1Xw18wAdZLKV0FKXRAvx0XA',
+              qty: 622,
+              unitPrice: 1320,
+              revenue: 821040,
+              stock: 19,
+              color: '#38BDF8',
+              tier: 'mid'
+            },
+            {
+              sku: 'MF-BSH-012',
+              name: 'ชุดบูทไมล์ + บูทล้อ CNC',
+              model: 'Lead 125 / Mio / Fino',
+              image: 'https://lh3.googleusercontent.com/aida/ALJJyrCq605Jlqs39zmURQPbS7r-quN3c0TWYjH6G0x9pIcHPEtlITJtGr0Vw42UWoF9ayUU5d-xy2xyf8SmmY493dShHnFKyjg4ZwO4b89GPFCKC_2w53SA0QwTAPFMhdU4FUfRsXBhJnVSG5m_pZgGoMy0EY3s70InEeel5VmYWPF6lKWu3jSKUQp44E_LuMCbcjrVKMp9F69BWioI8_dqp7jTkI1aFtP6IwI3vZiEfIpJGzXodC7mdAyO',
+              qty: 416,
+              unitPrice: 580,
+              revenue: 241280,
+              stock: 42,
+              color: '#F59E0B',
+              tier: 'low'
+            },
+            {
+              sku: 'MF-JOG-004',
+              name: 'ปั๊ม JOG 2POT Racing',
+              model: 'Mio / Fino / Click',
+              image: 'https://lh3.googleusercontent.com/aida/ALJJyrBRwyU_fgEgdSA7oeyb7jOgglCf5lkfwIR3PktPMWMjsXemGIrmVZEgsgvB6E9JDopC9fQdJqh711bol1rc-cTmyE3t1MlHfj5EerkAvE1Ijuae5b6JXC3mtox7NLuhXTTidx8j20vbLBntXIY5Xnh-fo9iWGj9sGp_LdNvb2xYZaBVDb9yVZYN1ebPaR97d3m6ubhXwIJDuOeQP3VdOO4UiWCZIRCNr0uqiLA1Xw18wAdZLKV0FKXRAvx0XA',
+              qty: 208,
+              unitPrice: 1353,
+              revenue: 281440,
+              stock: 7,
+              color: '#A855F7',
+              tier: 'low'
+            }
+          ]
+        }
+      };
+
+      let currentPeriod = 'monthly';
+      let activeBarIndex = -1;
+      let activeSliceIndex = -1;
+
+      const btnMonthly = document.getElementById('btn-period-monthly');
+      const btnYearly = document.getElementById('btn-period-yearly');
+      const revenueSvg = document.getElementById('revenue-svg');
+      const donutSvg = document.getElementById('donut-svg');
+      const donutLegend = document.getElementById('donut-legend');
+      const soldTbody = document.getElementById('sold-products-tbody');
+      const soldEmpty = document.getElementById('sold-empty-state');
+      const soldSearch = document.getElementById('sold-search');
+      const soldSort = document.getElementById('sold-sort');
+      const soldTableCount = document.getElementById('sold-table-count');
+
+      function formatBaht(num) {
+        return '฿' + Number(num).toLocaleString('th-TH');
+      }
+
+      function formatNumber(num) {
+        return Number(num).toLocaleString('th-TH');
+      }
+
+      function updateKPIs(data) {
+        document.getElementById('kpi-revenue').textContent = data.kpi.revenue;
+        document.getElementById('kpi-revenue-growth').textContent = data.kpi.revenueGrowth;
+        document.getElementById('kpi-revenue-sub').textContent = data.kpi.revenueSub;
+        document.getElementById('kpi-units').textContent = data.kpi.units;
+        document.getElementById('kpi-units-growth').textContent = data.kpi.unitsGrowth;
+        document.getElementById('kpi-units-sub').textContent = data.kpi.unitsSub;
+        document.getElementById('kpi-top-sku').textContent = data.kpi.topSku;
+        document.getElementById('kpi-top-sub').textContent = data.kpi.topSub;
+        document.getElementById('kpi-orders').textContent = data.kpi.orders;
+        document.getElementById('kpi-orders-growth').textContent = data.kpi.ordersAvg;
+        document.getElementById('kpi-orders-sub').textContent = data.kpi.ordersSub;
+      }
+
+      function renderRevenueChart(data) {
+        document.getElementById('revenue-chart-title').textContent = data.title;
+        document.getElementById('revenue-chart-subtitle').textContent = data.subtitle;
+
+        const series = data.series;
+        const maxRev = Math.max(...series.map(d => d.revenue));
+        const maxIdx = series.findIndex(d => d.revenue === maxRev);
+        if (activeBarIndex < 0 || activeBarIndex >= series.length) {
+          activeBarIndex = maxIdx;
+        }
+
+        const chartW = 680;
+        const chartH = 260;
+        const padLeft = 58;
+        const padRight = 16;
+        const padTop = 20;
+        const padBottom = 34;
+        const plotW = chartW - padLeft - padRight;
+        const plotH = chartH - padTop - padBottom;
+
+        const step = plotW / series.length;
+        const barW = Math.min(44, step * 0.58);
+
+        let svgHtml = '';
+
+        // Gridlines & Y-axis labels (4 steps)
+        for (let i = 0; i <= 4; i++) {
+          const ratio = i / 4;
+          const y = padTop + plotH - ratio * plotH;
+          const val = Math.round((maxRev * ratio) / 1000);
+          svgHtml += `<line x1="${padLeft}" y1="${y}" x2="${chartW - padRight}" y2="${y}" stroke="#2E2E34" stroke-dasharray="3 3" stroke-width="1" />`;
+          svgHtml += `<text x="${padLeft - 8}" y="${y + 4}" text-anchor="end" fill="#ACAAAE" font-size="11" font-family="JetBrains Mono, monospace">${val > 0 ? val + 'k' : '0'}</text>`;
+        }
+
+        // Bars
+        series.forEach((item, idx) => {
+          const h = Math.max(8, (item.revenue / maxRev) * plotH);
+          const x = padLeft + idx * step + (step - barW) / 2;
+          const y = padTop + plotH - h;
+          const isMax = idx === maxIdx;
+          const isSelected = idx === activeBarIndex;
+          const fill = isSelected ? '#FACC15' : (isMax ? '#EF4444' : '#DC2626');
+          const opacity = isSelected ? '1' : '0.88';
+
+          svgHtml += `
+            <g class="cursor-pointer" data-bar-idx="${idx}" tabindex="0" role="button" aria-label="${item.fullLabel} รายได้ ${formatBaht(item.revenue)}">
+              <rect x="${x}" y="${y}" width="${barW}" height="${h}" rx="4" fill="${fill}" fill-opacity="${opacity}" />
+              ${isMax ? `<circle cx="${x + barW / 2}" cy="${y - 8}" r="4" fill="#FACC15" />` : ''}
+              <text x="${x + barW / 2}" y="${chartH - 10}" text-anchor="middle" fill="${isSelected ? '#FACC15' : '#ACAAAE'}" font-size="11" font-family="Noto Sans Thai, sans-serif" font-weight="${isSelected ? '600' : '400'}">${item.label}</text>
+            </g>
+          `;
+        });
+
+        revenueSvg.innerHTML = svgHtml;
+
+        const selected = series[activeBarIndex];
+        document.getElementById('chart-hover-label').textContent = selected.fullLabel;
+        document.getElementById('chart-hover-rev').textContent = formatBaht(selected.revenue);
+        document.getElementById('chart-hover-qty').textContent = formatNumber(selected.qty) + ' ชิ้น';
+
+        revenueSvg.querySelectorAll('[data-bar-idx]').forEach(el => {
+          const idx = Number(el.getAttribute('data-bar-idx'));
+          el.addEventListener('mouseenter', () => {
+            activeBarIndex = idx;
+            renderRevenueChart(PERIOD_DATA[currentPeriod]);
+          });
+          el.addEventListener('click', () => {
+            activeBarIndex = idx;
+            renderRevenueChart(PERIOD_DATA[currentPeriod]);
+          });
+        });
+      }
+
+      function renderDonutChart(data) {
+        const products = data.products;
+        const totalQty = products.reduce((sum, p) => sum + p.qty, 0);
+        const radius = 72;
+        const strokeWidth = 26;
+        const circumference = 2 * Math.PI * radius;
+
+        let offset = 0;
+        let circlesHtml = '';
+        let legendHtml = '';
+
+        products.forEach((p, idx) => {
+          const pct = (p.qty / totalQty) * 100;
+          const dash = (p.qty / totalQty) * circumference;
+          const isActive = activeSliceIndex === idx;
+          const sw = isActive ? strokeWidth + 5 : strokeWidth;
+
+          circlesHtml += `
+            <circle
+              cx="100"
+              cy="100"
+              r="${radius}"
+              fill="transparent"
+              stroke="${p.color}"
+              stroke-width="${sw}"
+              stroke-dasharray="${dash} ${circumference - dash}"
+              stroke-dashoffset="${-offset}"
+              class="cursor-pointer transition-all duration-150"
+              data-slice-idx="${idx}"
+            />
+          `;
+          offset += dash;
+
+          legendHtml += `
+            <li
+              data-slice-idx="${idx}"
+              class="flex items-center justify-between gap-gutter-sm px-gutter-sm py-1.5 rounded-sm cursor-pointer transition-colors ${isActive ? 'bg-dark-surface-container-high border border-dark-outline-variant' : 'hover:bg-dark-surface-container-low'}"
+            >
+              <div class="flex items-center gap-gutter-sm min-w-0">
+                <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background-color: ${p.color}" aria-hidden="true"></span>
+                <span class="text-body-md text-dark-on-surface truncate" data-design-text-token="body-md">${p.name}</span>
+              </div>
+              <div class="flex items-center gap-gutter-sm shrink-0 tabular-nums">
+                <span class="font-mono text-label-sm text-dark-on-surface-variant" data-design-text-token="label-sm">${formatNumber(p.qty)}</span>
+                <span class="font-label text-label-sm text-dark-secondary w-11 text-right" data-design-text-token="label-sm">${pct.toFixed(1)}%</span>
+              </div>
+            </li>
+          `;
+        });
+
+        donutSvg.innerHTML = circlesHtml;
+        donutLegend.innerHTML = legendHtml;
+
+        if (activeSliceIndex >= 0 && activeSliceIndex < products.length) {
+          const p = products[activeSliceIndex];
+          const pct = ((p.qty / totalQty) * 100).toFixed(1);
+          document.getElementById('donut-center-label').textContent = p.sku;
+          document.getElementById('donut-center-value').textContent = formatNumber(p.qty);
+          document.getElementById('donut-center-unit').textContent = `ชิ้น (${pct}%)`;
+        } else {
+          document.getElementById('donut-center-label').textContent = 'รวมทั้งหมด';
+          document.getElementById('donut-center-value').textContent = formatNumber(totalQty);
+          document.getElementById('donut-center-unit').textContent = 'ชิ้น';
+        }
+
+        document.querySelectorAll('[data-slice-idx]').forEach(el => {
+          const idx = Number(el.getAttribute('data-slice-idx'));
+          el.addEventListener('mouseenter', () => {
+            activeSliceIndex = idx;
+            renderDonutChart(PERIOD_DATA[currentPeriod]);
+          });
+          el.addEventListener('mouseleave', () => {
+            activeSliceIndex = -1;
+            renderDonutChart(PERIOD_DATA[currentPeriod]);
+          });
+        });
+      }
+
+      function renderSoldTable(data) {
+        const query = (soldSearch.value || '').trim().toLowerCase();
+        const sortMode = soldSort.value;
+        const maxQty = Math.max(...data.products.map(p => p.qty));
+
+        let rows = data.products.filter(p => {
+          if (!query) return true;
+          return (
+            p.name.toLowerCase().includes(query) ||
+            p.sku.toLowerCase().includes(query) ||
+            p.model.toLowerCase().includes(query)
+          );
+        });
+
+        const tierOrder = { top: 3, mid: 2, low: 1 };
+        rows.sort((a, b) => {
+          switch (sortMode) {
+            case 'qty-asc': return a.qty - b.qty;
+            case 'rev-desc': return b.revenue - a.revenue;
+            case 'rev-asc': return a.revenue - b.revenue;
+            case 'price-desc': return b.unitPrice - a.unitPrice;
+            case 'price-asc': return a.unitPrice - b.unitPrice;
+            case 'stock-desc': return b.stock - a.stock;
+            case 'stock-asc': return a.stock - b.stock;
+            case 'tier-desc': return (tierOrder[b.tier] || 0) - (tierOrder[a.tier] || 0);
+            case 'tier-asc': return (tierOrder[a.tier] || 0) - (tierOrder[b.tier] || 0);
+            case 'name-asc': return a.name.localeCompare(b.name, 'th');
+            case 'name-desc': return b.name.localeCompare(a.name, 'th');
+            case 'model-asc': return a.model.localeCompare(b.model, 'th');
+            case 'model-desc': return b.model.localeCompare(a.model, 'th');
+            case 'qty-desc':
+            default:
+              return b.qty - a.qty;
+          }
+        });
+
+        const [activeCol, activeDir] = sortMode.split('-');
+        document.querySelectorAll('[data-sort-col]').forEach(btn => {
+          const col = btn.getAttribute('data-sort-col');
+          const icon = btn.querySelector('.sort-icon');
+          if (col === activeCol) {
+            btn.classList.add('text-dark-secondary');
+            if (icon) {
+              icon.textContent = activeDir === 'asc' ? 'arrow_upward' : 'arrow_downward';
+              icon.classList.remove('text-dark-on-surface-variant');
+              icon.classList.add('text-dark-secondary');
+            }
+          } else {
+            btn.classList.remove('text-dark-secondary');
+            if (icon) {
+              icon.textContent = 'unfold_more';
+              icon.classList.remove('text-dark-secondary');
+              icon.classList.add('text-dark-on-surface-variant');
+            }
+          }
+        });
+
+        soldTableCount.textContent = `${rows.length} รายการ`;
+
+        if (rows.length === 0) {
+          soldTbody.innerHTML = '';
+          soldEmpty.hidden = false;
+          return;
+        }
+
+        soldEmpty.hidden = true;
+        soldTbody.innerHTML = rows.map((p, idx) => {
+          const barWidth = Math.max(8, Math.round((p.qty / maxQty) * 100));
+          const statusBadge =
+            p.tier === 'top'
+              ? '<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-sm bg-success/15 text-success font-label text-label-sm" data-design-text-token="label-sm">ขายดี</span>'
+              : p.tier === 'mid'
+              ? '<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-sm bg-dark-secondary/15 text-dark-secondary font-label text-label-sm" data-design-text-token="label-sm">ปานกลาง</span>'
+              : '<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-sm bg-warning/15 text-warning font-label text-label-sm" data-design-text-token="label-sm">ขายน้อย</span>';
+
+          const stockClass = p.stock <= 10 ? 'text-warning' : 'text-dark-on-surface';
+
+          return `
+            <tr class="hover:bg-dark-surface-container-high/50 transition-colors">
+              <td class="py-gutter-md px-gutter-md">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="font-mono text-label-sm text-dark-on-surface-variant w-5 shrink-0 tabular-nums" data-design-text-token="label-sm">#${idx + 1}</span>
+                  <img src="${p.image}" alt="${p.name}" class="w-11 h-11 rounded-sm object-cover border border-dark-outline-variant shrink-0 bg-dark-surface-container-lowest">
+                  <div class="flex flex-col min-w-0">
+                    <span class="font-headline text-title-md text-dark-on-surface truncate" data-design-text-token="title-md">${p.name}</span>
+                    <span class="font-mono text-label-sm text-dark-on-surface-variant" data-design-text-token="label-sm">${p.sku}</span>
+                  </div>
+                </div>
+              </td>
+              <td class="py-gutter-md px-gutter-md">
+                <span class="text-body-md text-dark-on-surface-variant" data-design-text-token="body-md">${p.model}</span>
+              </td>
+              <td class="py-gutter-md px-gutter-md text-right">
+                <div class="flex flex-col items-end gap-1">
+                  <span class="font-headline text-title-md text-dark-on-surface tabular-nums" data-design-text-token="title-md">${formatNumber(p.qty)} ชิ้น</span>
+                  <div class="w-24 h-1.5 rounded-full bg-dark-surface-container-lowest overflow-hidden">
+                    <div class="h-full rounded-full" style="width: ${barWidth}%; background-color: ${p.color};"></div>
+                  </div>
+                </div>
+              </td>
+              <td class="py-gutter-md px-gutter-md text-right">
+                <span class="font-mono text-body-md text-dark-on-surface-variant tabular-nums" data-design-text-token="body-md">${formatBaht(p.unitPrice)}</span>
+              </td>
+              <td class="py-gutter-md px-gutter-md text-right">
+                <span class="font-headline text-title-md text-dark-secondary tabular-nums" data-design-text-token="title-md">${formatBaht(p.revenue)}</span>
+              </td>
+              <td class="py-gutter-md px-gutter-md text-center">
+                ${statusBadge}
+              </td>
+              <td class="py-gutter-md px-gutter-md text-right">
+                <span class="font-mono text-body-md ${stockClass} tabular-nums" data-design-text-token="body-md">${p.stock} ชิ้น</span>
+              </td>
+            </tr>
+          `;
+        }).join('');
+      }
+
+      function renderAll() {
+        const data = PERIOD_DATA[currentPeriod];
+        updateKPIs(data);
+        renderRevenueChart(data);
+        renderDonutChart(data);
+        renderSoldTable(data);
+      }
+
+      function setPeriod(period) {
+        currentPeriod = period;
+        activeBarIndex = -1;
+        activeSliceIndex = -1;
+
+        if (period === 'monthly') {
+          btnMonthly.className = 'px-gutter-md py-gutter-xs rounded-sm font-label text-label-lg bg-dark-primary text-dark-on-primary transition-colors duration-state-change whitespace-nowrap';
+          btnMonthly.setAttribute('aria-selected', 'true');
+          btnYearly.className = 'px-gutter-md py-gutter-xs rounded-sm font-label text-label-lg text-dark-on-surface-variant hover:text-dark-on-surface transition-colors duration-state-change whitespace-nowrap';
+          btnYearly.setAttribute('aria-selected', 'false');
+        } else {
+          btnYearly.className = 'px-gutter-md py-gutter-xs rounded-sm font-label text-label-lg bg-dark-primary text-dark-on-primary transition-colors duration-state-change whitespace-nowrap';
+          btnYearly.setAttribute('aria-selected', 'true');
+          btnMonthly.className = 'px-gutter-md py-gutter-xs rounded-sm font-label text-label-lg text-dark-on-surface-variant hover:text-dark-on-surface transition-colors duration-state-change whitespace-nowrap';
+          btnMonthly.setAttribute('aria-selected', 'false');
+        }
+        renderAll();
+      }
+
+      btnMonthly.addEventListener('click', () => setPeriod('monthly'));
+      btnYearly.addEventListener('click', () => setPeriod('yearly'));
+      soldSearch.addEventListener('input', () => renderSoldTable(PERIOD_DATA[currentPeriod]));
+      soldSort.addEventListener('change', () => renderSoldTable(PERIOD_DATA[currentPeriod]));
+
+      document.querySelectorAll('[data-sort-col]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const col = btn.getAttribute('data-sort-col');
+          const [curCol, curDir] = (soldSort.value || 'qty-desc').split('-');
+          const defaultDir = (col === 'name' || col === 'model') ? 'asc' : 'desc';
+          const nextDir = curCol === col ? (curDir === 'desc' ? 'asc' : 'desc') : defaultDir;
+          const nextVal = `${col}-${nextDir}`;
+          if (!Array.from(soldSort.options).some(opt => opt.value === nextVal)) {
+            const opt = document.createElement('option');
+            opt.value = nextVal;
+            opt.textContent = btn.querySelector('span')?.textContent + (nextDir === 'asc' ? ' (น้อย → มาก)' : ' (มาก → น้อย)');
+            soldSort.appendChild(opt);
+          }
+          soldSort.value = nextVal;
+          renderSoldTable(PERIOD_DATA[currentPeriod]);
+        });
+      });
+
+      renderAll();
+
+      var drawer = document.getElementById('admin-mobile-drawer');
+      var openDrawerBtn = document.getElementById('admin-mobile-menu-open-btn');
+      var closeDrawerBtn = document.getElementById('admin-mobile-menu-close-btn');
+      if (openDrawerBtn && drawer) {
+        openDrawerBtn.addEventListener('click', function () { drawer.hidden = false; });
+      }
+      if (closeDrawerBtn && drawer) {
+        closeDrawerBtn.addEventListener('click', function () { drawer.hidden = true; });
+      }
+      if (drawer) {
+        drawer.addEventListener('click', function (e) {
+          if (e.target === drawer) drawer.hidden = true;
+        });
+      }
+    })();
+  </script>
+
+  <!-- Admin Mobile Menu Drawer -->
+  <div id="admin-mobile-drawer" hidden role="dialog" aria-modal="true" aria-label="เมนูระบบหลังบ้านมือถือ" class="fixed inset-0 z-50 flex bg-dark-surface-container-lowest/80 backdrop-blur-sm">
+    <nav class="w-72 max-w-[85vw] bg-dark-surface-container border-r border-dark-outline-variant p-gutter-lg flex flex-col gap-gutter-lg">
+      <div class="flex items-center justify-between pb-gutter-sm border-b border-dark-outline-variant">
+        <span class="font-headline text-title-md text-dark-on-surface" data-design-text-token="title-md">MU-FAC ADMIN</span>
+        <button type="button" id="admin-mobile-menu-close-btn" aria-label="ปิดเมนู" class="w-8 h-8 rounded-sm bg-dark-surface-container-low border border-dark-outline-variant text-dark-on-surface-variant hover:text-dark-on-surface flex items-center justify-center">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <div class="flex flex-col gap-gutter-sm">
+        <a href="../admin-inventory/AdminInventory.html" class="px-gutter-sm py-gutter-xs rounded-sm font-label text-label-lg text-dark-on-surface-variant hover:text-dark-on-surface" data-design-text-token="label-lg">จัดการสต็อกสินค้า</a>
+        <a href="AdminAnalytics.html" class="px-gutter-sm py-gutter-xs rounded-sm bg-dark-surface-container-high border-l-2 border-dark-primary font-label text-label-lg text-dark-on-surface" data-design-text-token="label-lg">วิเคราะห์ยอดขาย</a>
+        <a href="../admin-billing/AdminBilling.html" class="px-gutter-sm py-gutter-xs rounded-sm font-label text-label-lg text-dark-on-surface-variant hover:text-dark-on-surface" data-design-text-token="label-lg">ออกบิล / ใบเสร็จ</a>
+        <a href="../admin-customer-bills/AdminCustomerBills.html" class="px-gutter-sm py-gutter-xs rounded-sm font-label text-label-lg text-dark-on-surface-variant hover:text-dark-on-surface" data-design-text-token="label-lg">ประวัติบิลลูกค้า</a>
+      </div>
+    </nav>
+  </div>
+</body></html>
