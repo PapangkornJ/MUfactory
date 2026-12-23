@@ -28,26 +28,6 @@ export interface Product {
   isBestSeller?: boolean;
 }
 
-export const MODEL_GROUP_OPTIONS: { key: Product['modelGroup']; label: string }[] = [
-  { key: 'lead', label: 'Lead / Giorno+' },
-  { key: 'pcx', label: 'PCX' },
-  { key: 'mio', label: 'Mio / Fino' },
-  { key: 'wave', label: 'Wave' },
-  { key: 'nmax', label: 'NMAX' },
-];
-
-/** Accepts a group key ("lead") or an older model name from links ("PCX 160", "Giorno+", "Mio"). */
-export function modelGroupFromParam(value: string | null | undefined): Product['modelGroup'] | 'all' {
-  const v = (value || '').toLowerCase();
-  if (!v || v === 'all' || v === 'ทั้งหมด') return 'all';
-  if (v.includes('lead') || v.includes('giorno') || v.includes('click')) return 'lead';
-  if (v.includes('pcx')) return 'pcx';
-  if (v.includes('mio') || v.includes('fino') || v.includes('nouvo')) return 'mio';
-  if (v.includes('wave')) return 'wave';
-  if (v.includes('nmax') || v.includes('aerox')) return 'nmax';
-  return 'all';
-}
-
 export interface MotorcycleModel {
   id: string;
   brand: 'Honda' | 'Yamaha';

@@ -57,12 +57,12 @@ export function parseNewProduct(body: unknown): Product {
   const patch = parseProductPatch(body);
   if (!patch.name?.trim()) throw new ValidationError('กรุณากรอกชื่อสินค้า');
   if (!patch.category) throw new ValidationError('กรุณาเลือกหมวดหมู่');
-  if (!patch.modelGroup) throw new ValidationError('กรุณาเลือกกลุ่มรุ่นรถ');
   return {
     shortDesc: '', categoryLabel: '', models: [], cost: 0, wholesale: 0, retailPrice: 0,
     salePrice: 0, exportPrice: 0, discountPct: 0, stock: 0, image: '', material: '',
     surface: '', dimension: '', lot: '', prodDate: '', machine: '', qcNote: '', colors: [],
     isBestSeller: false,
+    modelGroup: 'lead', // legacy column: kept for old data, not used by the app any more
     ...patch,
     sku,
   } as Product;

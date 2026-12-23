@@ -7,7 +7,6 @@ import { SiteHeader } from '@/components/SiteHeader';
 import { SiteFooter } from '@/components/SiteFooter';
 import { ProductCard } from '@/components/ProductCard';
 import { useStore } from '@/lib/store-context';
-import { MODEL_GROUP_OPTIONS, modelGroupFromParam, type Product } from '@/lib/mufac-data';
 
 const CATEGORIES = [
   { key: 'all', label: 'ทุกหมวดหมู่' },
@@ -19,15 +18,44 @@ const CATEGORIES = [
 ];
 
 
+const CURATED_MODELS = ['Lead 125', 'Giorno+', 'PCX 160', 'Wave 125i', 'Mio / Fino', 'NMAX'];
+
+const norm = (x: string) => x.toLowerCase().trim();
+
+/** True if a model typed in the stock page ("Honda PCX 160") fits a filter ("PCX 160" or "Mio / Fino"). */
+function modelMatches(model: string, filter: string) {
+  const m = norm(model);
+  return filter
+    .split('/')
+    .map(norm)
+    .filter(Boolean)
+    .some((part) => m.includes(part) || (m.length >= 3 && part.includes(m)));
+}
+
 function ProductsContent() {
   const searchParams = useSearchParams();
   const initialQuery = searchParams.get('q') || '';
-  const initialModel = modelGroupFromParam(searchParams.get('model'));
+  const initialModel = searchParams.get('model') || 'ทั้งหมด';
 
   const { products, getEffectivePrice } = useStore();
   const [query, setQuery] = useState(initialQuery);
   const [category, setCategory] = useState('all');
-  const [modelFilter, setModelFilter] = useState<Product['modelGroup'] | 'all'>(initialModel);
+  const [modelFilter, setModelFilter] = useState(initialModel);
+
+  // Car-model dropdown: the usual models, plus any other model typed in the stock page,
+  // so new models added in the back office show up here automatically.
+  const modelOptions = useMemo(() => {
+    const extras: string[] = [];
+    for (const p of products) {
+      for (const m of p.models) {
+        const covered = CURATED_MODELS.some((c) => modelMatches(m, c));
+        if (!covered && !extras.some((e) => norm(e) === norm(m))) extras.push(m);
+      }
+    }
+    const list = ['ทั้งหมด', ...CURATED_MODELS, ...extras.sort()];
+    if (!list.some((o) => norm(o) === norm(modelFilter))) list.push(modelFilter);
+    return list;
+  }, [products, modelFilter]);
   const [sortBy, setSortBy] = useState<'default' | 'price-asc' | 'price-desc' | 'stock-desc'>('default');
 
   // Server-side search (Meilisearch, typo tolerant). While it loads or if it fails we filter locally.
@@ -54,12 +82,9 @@ function ProductsContent() {
     const remoteSkus = q && remote.q === query.trim() ? remote.skus : null;
     const list = products.filter((p) => {
       if (category !== 'all' && p.category !== category) return false;
-      // Car-model filter: the model group chosen in the back office, plus any extra
-      // models typed in "รุ่นรถที่รองรับ" (so a part that fits several groups shows in each).
-      if (modelFilter !== 'all') {
-        const fits =
-          p.modelGroup === modelFilter || p.models.some((m) => modelGroupFromParam(m) === modelFilter);
-        if (!fits) return false;
+      // Car-model filter reads "รุ่นรถที่รองรับ" straight from the stock page.
+      if (modelFilter !== 'ทั้งหมด' && !p.models.some((m) => modelMatches(m, modelFilter))) {
+        return false;
       }
       if (remoteSkus) {
         if (!remoteSkus.includes(p.sku)) return false;
@@ -88,7 +113,7 @@ function ProductsContent() {
   const resetFilters = () => {
     setQuery('');
     setCategory('all');
-    setModelFilter('all');
+    setModelFilter('ทั้งหมด');
     setSortBy('default');
   };
 
@@ -122,13 +147,12 @@ function ProductsContent() {
 
           <select
             value={modelFilter}
-            onChange={(e) => setModelFilter(e.target.value as Product['modelGroup'] | 'all')}
+            onChange={(e) => setModelFilter(e.target.value)}
             className="h-10 px-3 rounded-lg bg-dark-surface border border-dark-outline-variant text-sm text-dark-on-surface focus:outline-none focus:border-dark-primary"
           >
-            <option value="all">รุ่นรถ: ทั้งหมด</option>
-            {MODEL_GROUP_OPTIONS.map((g) => (
-              <option key={g.key} value={g.key}>
-                รุ่นรถ: {g.label}
+            {modelOptions.map((m) => (
+              <option key={m} value={m}>
+                รุ่นรถ: {m}
               </option>
             ))}
           </select>

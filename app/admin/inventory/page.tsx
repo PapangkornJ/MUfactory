@@ -16,7 +16,7 @@ import {
 import { AdminShell } from '@/components/AdminShell';
 import { SmartImage } from '@/components/SmartImage';
 import { useStore } from '@/lib/store-context';
-import { MODEL_GROUP_OPTIONS, Product } from '@/lib/mufac-data';
+import { Product } from '@/lib/mufac-data';
 
 function formatBaht(n: number) {
   return `฿${Math.round(n).toLocaleString('en-US')}`;
@@ -30,21 +30,26 @@ const CATEGORY_OPTIONS: { key: Product['category']; label: string }[] = [
   { key: 'suspension', label: 'โช้คหลัง & ช่วงล่าง' },
 ];
 
-const selectCls =
-  'h-8 px-1.5 rounded bg-dark-surface border border-dark-outline-variant text-xs text-dark-on-surface';
-
-/** Edits the supported car models as plain text ("Lead 125 / PCX 160"); saves an array. */
-function ModelsInput({ value, onCommit }: { value: string[]; onCommit: (models: string[]) => void }) {
-  const [raw, setRaw] = useState(value.join(' / '));
+/** Edits the supported car models as plain text, separated by commas ("Honda PCX 160, Yamaha NMAX"). */
+function ModelsInput({
+  value,
+  onCommit,
+  className = 'w-full h-9 px-3 rounded-lg bg-dark-surface border border-dark-outline-variant text-sm',
+}: {
+  value: string[];
+  onCommit: (models: string[]) => void;
+  className?: string;
+}) {
+  const [raw, setRaw] = useState(value.join(', '));
   return (
     <input
       value={raw}
       onChange={(e) => {
         setRaw(e.target.value);
-        onCommit(e.target.value.split('/').map((m) => m.trim()).filter(Boolean));
+        onCommit(e.target.value.split(',').map((m) => m.trim()).filter(Boolean));
       }}
-      placeholder="Lead 125 / PCX 160"
-      className="w-full h-8 px-2 rounded bg-dark-surface border border-dark-outline-variant text-xs"
+      placeholder="Honda PCX 160, Yamaha NMAX"
+      className={className}
     />
   );
 }
@@ -64,14 +69,16 @@ export default function AdminInventoryPage() {
   const [sortBy, setSortBy] = useState<string>('default');
   const [editMode, setEditMode] = useState(false);
   const [discountInput, setDiscountInput] = useState(String(globalDiscountPct));
-  const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
+  // Keep only the SKU so the detail modal always shows the live (just edited) product.
+  const [selectedSku, setSelectedSku] = useState<string | null>(null);
+  const selectedProduct = selectedSku ? products.find((x) => x.sku === selectedSku) ?? null : null;
+  const setSelectedProduct = (x: Product | null) => setSelectedSku(x ? x.sku : null);
   const [showAddModal, setShowAddModal] = useState(false);
 
   const [newForm, setNewForm] = useState({
     sku: '',
     name: '',
     category: 'caliper' as Product['category'],
-    modelGroup: 'lead' as Product['modelGroup'],
     cost: '900',
     wholesale: '1250',
     salePrice: '1590',
@@ -129,8 +136,8 @@ export default function AdminInventoryPage() {
       shortDesc: '',
       category: newForm.category,
       categoryLabel: CATEGORY_OPTIONS.find((c) => c.key === newForm.category)?.label ?? '',
-      models: newForm.models.split('/').map((m) => m.trim()).filter(Boolean),
-      modelGroup: newForm.modelGroup,
+      models: newForm.models.split(',').map((m) => m.trim()).filter(Boolean),
+      modelGroup: 'lead', // legacy column, no longer used anywhere
       cost: Number(newForm.cost) || 0,
       wholesale: Number(newForm.wholesale) || 0,
       retailPrice: Number(newForm.salePrice) || 0,
@@ -338,16 +345,14 @@ export default function AdminInventoryPage() {
 
         {/* Data Table */}
         <div className="rounded-xl bg-dark-surface-container border border-dark-outline-variant overflow-hidden">
+          <p className="px-4 py-2.5 text-[11px] text-dark-on-surface-variant border-b border-dark-outline-variant bg-dark-surface-container-low">
+            กดที่ชื่อสินค้าเพื่อแก้ไขรายละเอียด (หมวดหมู่ วัสดุ รุ่นรถที่รองรับ หมายเหตุ) ส่วนราคาและสต็อกแก้ได้ในตารางนี้
+          </p>
           <div className="overflow-x-auto">
-            <table className="w-full text-left border-collapse min-w-[1800px]">
+            <table className="w-full text-left border-collapse min-w-[960px]">
               <thead>
                 <tr className="border-b border-dark-outline-variant bg-dark-surface-container-low text-xs font-display font-semibold text-dark-on-surface-variant">
                   <th className="py-3.5 px-4">สินค้า / รหัส SKU</th>
-                  <th className="py-3.5 px-3">หมวดหมู่</th>
-                  <th className="py-3.5 px-3">กลุ่มรุ่นรถ</th>
-                  <th className="py-3.5 px-3">วัสดุ</th>
-                  <th className="py-3.5 px-3">รุ่นรถ</th>
-                  <th className="py-3.5 px-3">หมายเหตุ</th>
                   <th className="py-3.5 px-3 text-right">ราคาต้นทุน</th>
                   <th className="py-3.5 px-3 text-right">ราคาส่ง</th>
                   <th className="py-3.5 px-3 text-right">ราคาปลีก</th>
@@ -385,84 +390,6 @@ export default function AdminInventoryPage() {
                             </div>
                           </div>
                         </button>
-                      </td>
-
-                      {/* Category / model group */}
-                      <td className="py-3.5 px-3 align-middle whitespace-nowrap">
-                        {editMode ? (
-                          <select
-                            value={p.category}
-                            onChange={(e) => {
-                              const cat = CATEGORY_OPTIONS.find((c) => c.key === e.target.value);
-                              if (cat) updateProduct(p.sku, { category: cat.key, categoryLabel: cat.label });
-                            }}
-                            className={selectCls}
-                          >
-                            {CATEGORY_OPTIONS.map((c) => (
-                              <option key={c.key} value={c.key}>
-                                {c.label}
-                              </option>
-                            ))}
-                          </select>
-                        ) : (
-                          <span className="text-xs">
-                            {CATEGORY_OPTIONS.find((c) => c.key === p.category)?.label ?? p.category}
-                          </span>
-                        )}
-                      </td>
-                      <td className="py-3.5 px-3 align-middle whitespace-nowrap">
-                        {editMode ? (
-                          <select
-                            value={p.modelGroup}
-                            onChange={(e) => updateProduct(p.sku, { modelGroup: e.target.value as Product['modelGroup'] })}
-                            className={selectCls}
-                          >
-                            {MODEL_GROUP_OPTIONS.map((g) => (
-                              <option key={g.key} value={g.key}>
-                                {g.label}
-                              </option>
-                            ))}
-                          </select>
-                        ) : (
-                          <span className="text-xs">
-                            {MODEL_GROUP_OPTIONS.find((g) => g.key === p.modelGroup)?.label ?? p.modelGroup}
-                          </span>
-                        )}
-                      </td>
-
-                      {/* Material / models / note: shown on the storefront product page */}
-                      <td className="py-3.5 px-3 align-middle w-[200px]">
-                        {editMode ? (
-                          <input
-                            value={p.material}
-                            onChange={(e) => updateProduct(p.sku, { material: e.target.value })}
-                            placeholder="เช่น อลูมิเนียม 7075-T6"
-                            className="w-full h-8 px-2 rounded bg-dark-surface border border-dark-outline-variant text-xs"
-                          />
-                        ) : (
-                          <span className="text-xs text-dark-on-surface line-clamp-2">{p.material || '-'}</span>
-                        )}
-                      </td>
-                      <td className="py-3.5 px-3 align-middle w-[200px]">
-                        {editMode ? (
-                          <ModelsInput value={p.models} onCommit={(models) => updateProduct(p.sku, { models })} />
-                        ) : (
-                          <span className="text-xs text-dark-on-surface line-clamp-2">
-                            {p.models.join(' · ') || '-'}
-                          </span>
-                        )}
-                      </td>
-                      <td className="py-3.5 px-3 align-middle w-[220px]">
-                        {editMode ? (
-                          <input
-                            value={p.qcNote}
-                            onChange={(e) => updateProduct(p.sku, { qcNote: e.target.value })}
-                            placeholder="หมายเหตุที่แสดงหน้าร้าน"
-                            className="w-full h-8 px-2 rounded bg-dark-surface border border-dark-outline-variant text-xs"
-                          />
-                        ) : (
-                          <span className="text-xs text-dark-on-surface-variant line-clamp-2">{p.qcNote || '-'}</span>
-                        )}
                       </td>
 
                       {/* Cost */}
@@ -618,52 +545,68 @@ export default function AdminInventoryPage() {
               </button>
             </div>
             <div className="p-6 space-y-5">
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
-                <div className="p-3 rounded-lg bg-dark-surface border border-dark-outline-variant">
-                  <div className="text-dark-on-surface-variant">ราคาทุน</div>
-                  <div className="font-mono font-bold text-sm mt-1 tabular-nums">
-                    {formatBaht(selectedProduct.cost)}
-                  </div>
-                </div>
-                <div className="p-3 rounded-lg bg-dark-surface border border-dark-outline-variant">
-                  <div className="text-dark-on-surface-variant">ราคาส่ง</div>
-                  <div className="font-mono font-bold text-sm mt-1 tabular-nums">
-                    {formatBaht(selectedProduct.wholesale)}
-                  </div>
-                </div>
-                <div className="p-3 rounded-lg bg-dark-surface border border-dark-outline-variant">
-                  <div className="text-dark-on-surface-variant">ราคาปลีก</div>
-                  <div className="font-mono font-bold text-sm text-accent mt-1 tabular-nums">
-                    {formatBaht(selectedProduct.salePrice)}
-                  </div>
-                </div>
-                <div className="p-3 rounded-lg bg-dark-surface border border-dark-outline-variant">
-                  <div className="text-dark-on-surface-variant">ส่งต่างประเทศ</div>
-                  <div className="font-mono font-bold text-sm mt-1 tabular-nums">
-                    {formatBaht(selectedProduct.exportPrice)}
-                  </div>
-                </div>
-              </div>
-
-              <div className="p-4 rounded-lg bg-dark-surface border border-dark-outline-variant space-y-2.5 text-xs">
+              <div className="p-4 rounded-lg bg-dark-surface border border-dark-outline-variant space-y-4 text-xs">
                 <div className="font-display font-bold text-sm text-dark-on-surface flex items-center gap-2">
                   <Wrench className="w-4 h-4 text-dark-primary" />
-                  ข้อมูลสินค้า (แสดงหน้าร้าน)
+                  รายละเอียดสินค้า (แสดงหน้าร้าน)
                 </div>
-                <div className="flex justify-between gap-4">
-                  <span className="text-dark-on-surface-variant shrink-0">วัสดุ</span>
-                  <span className="text-right">{selectedProduct.material || '-'}</span>
+                <div>
+                  <label className="block text-dark-on-surface-variant mb-1">ชื่อสินค้า</label>
+                  <input
+                    value={selectedProduct.name}
+                    onChange={(e) => updateProduct(selectedProduct.sku, { name: e.target.value })}
+                    className="w-full h-9 px-3 rounded-lg bg-dark-surface-container border border-dark-outline-variant text-sm"
+                  />
                 </div>
-                <div className="flex justify-between gap-4">
-                  <span className="text-dark-on-surface-variant shrink-0">รุ่นรถที่รองรับ</span>
-                  <span className="text-right">{selectedProduct.models.join(' · ') || '-'}</span>
+                <div>
+                  <label className="block text-dark-on-surface-variant mb-1">หมวดหมู่สินค้า</label>
+                  <select
+                    value={selectedProduct.category}
+                    onChange={(e) => {
+                      const cat = CATEGORY_OPTIONS.find((c) => c.key === e.target.value);
+                      if (cat) updateProduct(selectedProduct.sku, { category: cat.key, categoryLabel: cat.label });
+                    }}
+                    className="w-full h-9 px-2.5 rounded-lg bg-dark-surface-container border border-dark-outline-variant text-sm"
+                  >
+                    {CATEGORY_OPTIONS.map((c) => (
+                      <option key={c.key} value={c.key}>
+                        {c.label}
+                      </option>
+                    ))}
+                  </select>
                 </div>
-                <div className="flex justify-between gap-4">
-                  <span className="text-dark-on-surface-variant shrink-0">หมายเหตุ</span>
-                  <span className="text-right">{selectedProduct.qcNote || '-'}</span>
+                <div>
+                  <label className="block text-dark-on-surface-variant mb-1">วัสดุ</label>
+                  <input
+                    value={selectedProduct.material}
+                    onChange={(e) => updateProduct(selectedProduct.sku, { material: e.target.value })}
+                    placeholder="เช่น อลูมิเนียม 7075-T6"
+                    className="w-full h-9 px-3 rounded-lg bg-dark-surface-container border border-dark-outline-variant text-sm"
+                  />
                 </div>
-                <p className="pt-1 text-[11px] text-dark-on-surface-variant">
-                  แก้ไขได้ในตารางสต็อก โดยกดปุ่มแก้ไขด้านบนของตาราง
+                <div>
+                  <label className="block text-dark-on-surface-variant mb-1">
+                    รุ่นรถที่รองรับ (คั่นด้วยเครื่องหมายจุลภาค ,)
+                  </label>
+                  <ModelsInput
+                    key={selectedProduct.sku}
+                    value={selectedProduct.models}
+                    onCommit={(models) => updateProduct(selectedProduct.sku, { models })}
+                    className="w-full h-9 px-3 rounded-lg bg-dark-surface-container border border-dark-outline-variant text-sm"
+                  />
+                </div>
+                <div>
+                  <label className="block text-dark-on-surface-variant mb-1">หมายเหตุ</label>
+                  <textarea
+                    value={selectedProduct.qcNote}
+                    onChange={(e) => updateProduct(selectedProduct.sku, { qcNote: e.target.value })}
+                    placeholder="หมายเหตุที่แสดงหน้าร้าน (ไม่บังคับ)"
+                    rows={3}
+                    className="w-full px-3 py-2 rounded-lg bg-dark-surface-container border border-dark-outline-variant text-sm resize-none"
+                  />
+                </div>
+                <p className="text-[11px] text-dark-on-surface-variant">
+                  บันทึกอัตโนมัติเมื่อหยุดพิมพ์ และขึ้นหน้าร้านทันทีที่โหลดหน้าใหม่
                 </p>
               </div>
             </div>
@@ -710,35 +653,19 @@ export default function AdminInventoryPage() {
                   className="w-full h-9 px-3 rounded-lg bg-dark-surface border border-dark-outline-variant"
                 />
               </div>
-              <div className="grid grid-cols-2 gap-3">
-                <div>
-                  <label className="block text-xs text-dark-on-surface-variant mb-1">หมวดหมู่สินค้า</label>
-                  <select
-                    value={newForm.category}
-                    onChange={(e) => setNewForm({ ...newForm, category: e.target.value as Product['category'] })}
-                    className="w-full h-9 px-2.5 rounded-lg bg-dark-surface border border-dark-outline-variant"
-                  >
-                    {CATEGORY_OPTIONS.map((c) => (
-                      <option key={c.key} value={c.key}>
-                        {c.label}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-                <div>
-                  <label className="block text-xs text-dark-on-surface-variant mb-1">กลุ่มรุ่นรถ (ใช้กรองหน้าร้าน)</label>
-                  <select
-                    value={newForm.modelGroup}
-                    onChange={(e) => setNewForm({ ...newForm, modelGroup: e.target.value as Product['modelGroup'] })}
-                    className="w-full h-9 px-2.5 rounded-lg bg-dark-surface border border-dark-outline-variant"
-                  >
-                    {MODEL_GROUP_OPTIONS.map((g) => (
-                      <option key={g.key} value={g.key}>
-                        {g.label}
-                      </option>
-                    ))}
-                  </select>
-                </div>
+              <div>
+                <label className="block text-xs text-dark-on-surface-variant mb-1">หมวดหมู่สินค้า</label>
+                <select
+                  value={newForm.category}
+                  onChange={(e) => setNewForm({ ...newForm, category: e.target.value as Product['category'] })}
+                  className="w-full h-9 px-2.5 rounded-lg bg-dark-surface border border-dark-outline-variant"
+                >
+                  {CATEGORY_OPTIONS.map((c) => (
+                    <option key={c.key} value={c.key}>
+                      {c.label}
+                    </option>
+                  ))}
+                </select>
               </div>
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
                 <div>
@@ -797,7 +724,7 @@ export default function AdminInventoryPage() {
                   <input
                     value={newForm.models}
                     onChange={(e) => setNewForm({ ...newForm, models: e.target.value })}
-                    placeholder="Lead 125 / PCX 160"
+                    placeholder="Honda PCX 160, Yamaha NMAX"
                     className="w-full h-9 px-3 rounded-lg bg-dark-surface border border-dark-outline-variant"
                   />
                 </div>
